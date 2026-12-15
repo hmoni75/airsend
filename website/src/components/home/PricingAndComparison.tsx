@@ -49,22 +49,55 @@ const MIGRATION_STEPS = [
   },
 ];
 
-const WITH_AIRSEND = [
-  "Mix $2 Starter, $5 Growth, and $15 Business seats on one invoice",
-  "Shared orders@ and sales@ addresses with personal sign-ins & MFA",
-  "Unassign ex-employees, keep stored mail at $0 archive fee & reuse seats",
-  "Trace SMTP 250 delivery in 18 seconds without opening private mailboxes",
-  "4-hour max read-only mailbox access grants with dual-gate approval",
-  "100% standard IMAP/SMTP + encrypted offline AirSend Desktop app",
-];
-
-const WITHOUT_AIRSEND = [
-  "Forced to upgrade every employee to the same costly plan tier",
-  "Shared passwords passed around on sticky notes or spreadsheets",
-  "Paying ongoing monthly archive licenses just to retain old emails",
-  "Support guessing about bounces or reading full employee inboxes",
-  "Unrestricted admin access with no time limit or hash-chained log",
-  "Personal data scanned for targeted ads or locked in proprietary formats",
+const BENCHMARK_ROWS = [
+  {
+    criterion: "Per-Employee Plan Mixing",
+    sub: "Match seat cost to each person's workload",
+    airsend: "Mix $2, $5 & $15 seats",
+    airsendNote: "One workspace & single invoice",
+    suites: "Uniform tier across domain",
+    hosting: "Fixed shared-server quota",
+  },
+  {
+    criterion: "Team Addresses (orders@, sales@)",
+    sub: "Answer customers as one department",
+    airsend: "Group Mail + personal MFA",
+    airsendNote: "Choose who receives & who replies",
+    suites: "Basic distribution or paid add-on",
+    hosting: "Shared IMAP password",
+  },
+  {
+    criterion: "Ex-Employee Stored Mail",
+    sub: "Keep history after someone leaves",
+    airsend: "$0 preserved mailbox",
+    airsendNote: "Unassign & reuse the paid seat",
+    suites: "Paid archive or active seat fee",
+    hosting: "Manual export before deletion",
+  },
+  {
+    criterion: "Delivery & Bounce Diagnostics",
+    sub: "When a buyer says mail never arrived",
+    airsend: "18.0s live SMTP 250 trace",
+    airsendNote: "No employee inbox access needed",
+    suites: "Delayed enterprise log search",
+    hosting: "Support ticket or raw server log",
+  },
+  {
+    criterion: "Admin Mailbox Access Oversight",
+    sub: "Governance over private correspondence",
+    airsend: "Max 4-hr read-only grant",
+    airsendNote: "Owner/dual-gate + linked-hash log",
+    suites: "Broad super-admin delegation",
+    hosting: "Unlogged password reset",
+  },
+  {
+    criterion: "Offline Work & Portability",
+    sub: "Travelling staff & exit freedom",
+    airsend: "Encrypted offline Desktop + IMAP",
+    airsendNote: "100% CSV, vCard & IMAP export",
+    suites: "Heavy suite lock-in & ad ecosystem",
+    hosting: "Basic browser webmail only",
+  },
 ];
 
 const HOME_FAQS = [
@@ -462,55 +495,103 @@ export function PricingAndComparison() {
         </div>
       </section>
 
-      {/* Section 10: Zoho-Inspired "With AirSend vs. Typical Email Hosts" Pill Comparison */}
+      {/* Section 10: Architectural 4-Column Platform Benchmark Matrix */}
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24">
-        <div className="rounded-[32px] border border-primary-100 bg-primary-50/60 p-6 sm:p-10 lg:p-12">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl leading-tight font-extrabold text-carbon-1000 sm:text-3xl">
-              Switching takes an afternoon.{" "}
-              <span className="text-primary-1000">
-                Overpaying costs you every month.
-              </span>
-            </h2>
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="inline-block rounded-full bg-primary-50 px-3.5 py-1 text-xs font-bold tracking-wider text-primary-1000 uppercase">
+            Platform Benchmark
+          </span>
+          <h2 className="mt-3 text-3xl leading-tight font-extrabold tracking-[-0.02em] text-carbon-1000 sm:text-4xl">
+            Purpose-built for business email—{" "}
+            <span className="text-primary-1000">
+              not bloated suites or basic webhosts.
+            </span>
+          </h2>
+          <p className="mt-3 text-base text-carbon-600">
+            Compare how AirSend handles mixed seat budgets, shared customer addresses, and verifiable mailbox privacy against traditional options.
+          </p>
+        </div>
+
+        <div className="airsend-soft-shadow mt-10 overflow-hidden rounded-3xl border border-carbon-200/80 bg-white">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[760px] border-collapse text-left">
+              <thead>
+                <tr className="border-b border-carbon-100">
+                  <th className="w-[28%] px-6 py-5 text-xs font-extrabold tracking-wider text-carbon-500 uppercase">
+                    Operational Requirement
+                  </th>
+                  <th className="w-[28%] border-x border-primary-100 bg-primary-50/80 px-6 py-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-2 text-sm font-extrabold text-carbon-1000">
+                        <img src="/brand/Fav.png" alt="" className="h-5 w-5" />
+                        AirSend
+                      </span>
+                      <span className="rounded-full bg-primary-1000 px-2.5 py-0.5 text-[10px] font-extrabold text-white">
+                        Purpose-Built
+                      </span>
+                    </div>
+                  </th>
+                  <th className="w-[22%] bg-carbon-50/50 px-6 py-5 text-xs font-extrabold text-carbon-700">
+                    Big-Tech Office Suites
+                  </th>
+                  <th className="w-[22%] bg-carbon-50/50 px-6 py-5 text-xs font-extrabold text-carbon-700">
+                    Basic Shared Hosting
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-carbon-100 text-xs">
+                {BENCHMARK_ROWS.map((row) => (
+                  <tr key={row.criterion} className="transition-colors hover:bg-carbon-50/30">
+                    <td className="px-6 py-4">
+                      <div className="text-sm font-bold text-carbon-1000">
+                        {row.criterion}
+                      </div>
+                      <div className="mt-0.5 text-[11px] text-carbon-500">
+                        {row.sub}
+                      </div>
+                    </td>
+                    <td className="border-x border-primary-100 bg-primary-50/45 px-6 py-4">
+                      <div className="inline-flex items-center gap-1.5 font-extrabold text-primary-1000">
+                        <CheckCircle2 className="h-4 w-4 shrink-0" />
+                        <span>{row.airsend}</span>
+                      </div>
+                      <div className="mt-0.5 pl-5.5 text-[11px] font-medium text-carbon-700">
+                        {row.airsendNote}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 font-medium text-carbon-600">
+                      <span className="inline-flex items-start gap-1.5">
+                        <X className="mt-0.5 h-3.5 w-3.5 shrink-0 text-carbon-400" />
+                        <span>{row.suites}</span>
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 font-medium text-carbon-600">
+                      <span className="inline-flex items-start gap-1.5">
+                        <X className="mt-0.5 h-3.5 w-3.5 shrink-0 text-carbon-400" />
+                        <span>{row.hosting}</span>
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
 
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            {/* Left: With AirSend */}
-            <div className="rounded-3xl border border-primary-200 bg-white p-6 shadow-sm">
-              <div className="flex items-center gap-2 text-sm font-extrabold text-primary-1000">
-                <img src="/brand/Fav.png" alt="" className="h-5 w-5" />
-                With AirSend
-              </div>
-              <div className="mt-4 space-y-2.5">
-                {WITH_AIRSEND.map((point) => (
-                  <div
-                    key={point}
-                    className="flex items-start gap-2.5 rounded-xl bg-primary-50/80 px-3.5 py-2.5 text-xs font-semibold text-carbon-900"
-                  >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary-1000" />
-                    <span>{point}</span>
-                  </div>
-                ))}
-              </div>
+          {/* Bottom Pilot Evaluation Strip (Company Profile Page 12) */}
+          <div className="flex flex-col items-start justify-between gap-4 border-t border-primary-100 bg-primary-50/60 px-6 py-4 sm:flex-row sm:items-center">
+            <div className="text-xs text-carbon-700">
+              <strong className="font-extrabold text-carbon-1000">
+                Judge it with your own team first:
+              </strong>{" "}
+              Run a 30-minute pilot using 1 employee seat, 1 shared Group Mail address, and 1 external mailbox before moving everyone.
             </div>
-
-            {/* Right: Without AirSend */}
-            <div className="rounded-3xl border border-carbon-200/80 bg-white/80 p-6">
-              <div className="text-sm font-extrabold text-carbon-600">
-                Typical Uniform-Tier Email Hosts
-              </div>
-              <div className="mt-4 space-y-2.5">
-                {WITHOUT_AIRSEND.map((point) => (
-                  <div
-                    key={point}
-                    className="flex items-start gap-2.5 rounded-xl border border-carbon-100 bg-carbon-50/70 px-3.5 py-2.5 text-xs font-medium text-carbon-600"
-                  >
-                    <X className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
-                    <span>{point}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <Link
+              href="/migration"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-primary-1000 px-4 py-2 text-xs font-extrabold text-white transition-colors hover:bg-primary-900"
+            >
+              See the 5-Check Pilot
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </div>
       </section>

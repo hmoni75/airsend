@@ -9,6 +9,7 @@
   - **Facebook**: `https://www.facebook.com/airsend.org`
   - **LinkedIn**: `https://www.linkedin.com/company/airsend-india/`
 - **Core Headline**: *Business email for your team*
+- **Official Brand Fonts**: **Apple SF Pro** (`SF Pro Display` / `SF Pro Text` via `-apple-system`) & **SF Mono** (`SFMono-Regular` for DNS, SMTP, and pricing metrics)
 - **Core Promise**: Use your domain for customer conversations. Give each employee the mailbox plan they need and decide who can answer for the business.
 
 ---
