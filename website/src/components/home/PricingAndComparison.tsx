@@ -1,0 +1,649 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import {
+  Check,
+  X,
+  Plus,
+  Minus,
+  ArrowRight,
+  ChevronDown,
+  Sparkles,
+  CheckCircle2,
+  Calculator,
+  ClipboardCheck,
+} from "lucide-react";
+import { BRAND, PRICING_TIERS } from "@/lib/brand";
+
+const PRESETS = [
+  { label: "6-Person Office + Design Studio", starter: 4, growth: 0, business: 2 },
+  { label: "10-Person Sales & Order Desk", starter: 4, growth: 5, business: 1 },
+  { label: "18-Person Growing Company", starter: 10, growth: 6, business: 2 },
+];
+
+const MIGRATION_STEPS = [
+  {
+    num: "01",
+    title: "Name the people responsible",
+    detail:
+      "Pick your Workspace Owner, DNS manager, historical mail copier, and cutover approver while keeping your old host open.",
+  },
+  {
+    num: "02",
+    title: "Prepare destination & DNS",
+    detail:
+      "Verify your domain, select mixed seats, configure Group Mail permissions, and publish guided SPF, DKIM, and DMARC records.",
+  },
+  {
+    num: "03",
+    title: "Copy mail & CSV/vCard contacts",
+    detail:
+      "Copy historical mail via any compatible IMAP client while both accounts are accessible, and import contacts & signatures.",
+  },
+  {
+    num: "04",
+    title: "Switch MX with zero missed mail",
+    detail:
+      "Update MX records, verify external inbound/outbound test replies, and optionally enable webmail.yourdomain.com.",
+  },
+];
+
+const WITH_AIRSEND = [
+  "Mix $2 Starter, $5 Growth, and $15 Business seats on one invoice",
+  "Shared orders@ and sales@ addresses with personal sign-ins & MFA",
+  "Unassign ex-employees, keep stored mail at $0 archive fee & reuse seats",
+  "Trace SMTP 250 delivery in 18 seconds without opening private mailboxes",
+  "4-hour max read-only mailbox access grants with dual-gate approval",
+  "100% standard IMAP/SMTP + encrypted offline AirSend Desktop app",
+];
+
+const WITHOUT_AIRSEND = [
+  "Forced to upgrade every employee to the same costly plan tier",
+  "Shared passwords passed around on sticky notes or spreadsheets",
+  "Paying ongoing monthly archive licenses just to retain old emails",
+  "Support guessing about bounces or reading full employee inboxes",
+  "Unrestricted admin access with no time limit or hash-chained log",
+  "Personal data scanned for targeted ads or locked in proprietary formats",
+];
+
+const HOME_FAQS = [
+  {
+    q: "Can we mix different seat plans inside the same workspace?",
+    a: "Yes. You can purchase any combination of Starter ($2), Growth ($5), and Business ($15) seats on one workspace billing interval, then assign each employee the exact mailbox capacity and attachment allowance their role needs.",
+  },
+  {
+    q: "Can people keep using Microsoft Outlook, Apple Mail, or Thunderbird?",
+    a: "Yes. Any compatible mail client reads mail over encrypted IMAP and sends over SMTP using an individual per-device app password generated in Webmail, which can be revoked immediately when a laptop or phone is retired.",
+  },
+  {
+    q: "What is the difference between an alias and a Group Mail address?",
+    a: "An alias is an extra address routed to one individual mailbox. A Workspace Group Mail address (such as orders@ or support@) delivers enquiries to multiple colleagues and lets you choose which members are authorised to reply as the group.",
+  },
+  {
+    q: "What happens to our bill and stored mail when an employee leaves?",
+    a: "Unassigning a departed colleague removes their access while preserving the mailbox address and stored correspondence at no archive fee. Once mail-server access closes, that paid seat can be reassigned to your next hire or released in Billing & Plan before renewal.",
+  },
+  {
+    q: "Can travelling employees work offline?",
+    a: "Yes. Supported AirSend Desktop installations keep an encrypted native offline database so employees can search synced messages, save drafts, and queue replies offline that send automatically once reconnected.",
+  },
+  {
+    q: "Can we take all our mail and contacts with us if we ever leave?",
+    a: "Always. While mailboxes are accessible, copy messages with any standard IMAP client, export contacts as CSV or vCard, download attachments and invoices, and redirect MX delivery to your next provider.",
+  },
+];
+
+export function PricingAndComparison() {
+  const [yearly, setYearly] = useState(false);
+  const [starterSeats, setStarterSeats] = useState(4);
+  const [growthSeats, setGrowthSeats] = useState(0);
+  const [businessSeats, setBusinessSeats] = useState(2);
+  const [openFaq, setOpenFaq] = useState<number>(0);
+
+  const totalSeats = starterSeats + growthSeats + businessSeats;
+  const monthlySubtotal =
+    starterSeats * (yearly ? 20 / 12 : 2) +
+    growthSeats * (yearly ? 50 / 12 : 5) +
+    businessSeats * (yearly ? 150 / 12 : 15);
+  const annualBilledTotal = starterSeats * 20 + growthSeats * 50 + businessSeats * 150;
+  const uniformBusinessCost = totalSeats * (yearly ? 150 / 12 : 15);
+  const monthlySavings = Math.max(0, uniformBusinessCost - monthlySubtotal);
+
+  return (
+    <>
+      {/* Section 8: Reference A Elevated Pricing + Live Mixed-Seat Budget Builder */}
+      <section
+        id="pricing-calculator"
+        className="border-t border-primary-100 bg-primary-50/55 py-16 lg:py-24"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="inline-block rounded-full border border-primary-200 bg-white px-3.5 py-1 text-xs font-bold tracking-wider text-primary-1000 uppercase">
+              Honest Per-Employee Pricing
+            </span>
+            <h2 className="mt-3 text-3xl leading-tight font-extrabold tracking-[-0.02em] text-carbon-1000 sm:text-4xl">
+              Buy only the capacity each colleague needs.{" "}
+              <span className="text-primary-1000">Mix plans freely.</span>
+            </h2>
+            <p className="mt-3 text-base text-carbon-600">
+              One workspace, one billing interval, prorated mid-cycle additions, and free non-mailbox admin roles.
+            </p>
+
+            {/* Monthly / Yearly Toggle */}
+            <div className="mt-6 inline-flex items-center gap-1 rounded-2xl border border-primary-200 bg-white p-1.5 shadow-2xs">
+              <button
+                type="button"
+                onClick={() => setYearly(false)}
+                className={`rounded-xl px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
+                  !yearly
+                    ? "bg-primary-1000 text-white shadow-xs"
+                    : "text-carbon-700 hover:text-carbon-1000"
+                }`}
+              >
+                Monthly Billing
+              </button>
+              <button
+                type="button"
+                onClick={() => setYearly(true)}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
+                  yearly
+                    ? "bg-primary-1000 text-white shadow-xs"
+                    : "text-carbon-700 hover:text-carbon-1000"
+                }`}
+              >
+                Yearly Billing
+                <span
+                  className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
+                    yearly
+                      ? "bg-white/20 text-white"
+                      : "bg-primary-50 text-primary-1000"
+                  }`}
+                >
+                  Save 16%
+                </span>
+              </button>
+            </div>
+          </div>
+
+          {/* 4-Card Pricing Row with Reference A Solid #0061FF Center Highlight */}
+          <div className="mt-11 grid items-stretch gap-5 lg:grid-cols-4">
+            {PRICING_TIERS.map((tier) => {
+              const isFeatured = Boolean(tier.featured);
+              return (
+                <div
+                  key={tier.id}
+                  className={`flex flex-col justify-between rounded-3xl p-6 transition-transform duration-200 sm:p-7 ${
+                    isFeatured
+                      ? "airsend-blue-card relative text-white shadow-[0_24px_60px_-12px_rgba(0,97,255,0.45)] lg:-translate-y-3"
+                      : "airsend-soft-shadow border border-carbon-100 bg-white text-carbon-1000"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-lg font-extrabold">{tier.name}</h3>
+                      {tier.badge && (
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
+                            isFeatured
+                              ? "bg-white text-primary-1000"
+                              : "bg-primary-50 text-primary-1000"
+                          }`}
+                        >
+                          {isFeatured && <Sparkles className="h-3 w-3" />}
+                          {tier.badge}
+                        </span>
+                      )}
+                    </div>
+
+                    <p
+                      className={`mt-2 text-xs leading-relaxed ${
+                        isFeatured ? "text-primary-100" : "text-carbon-600"
+                      }`}
+                    >
+                      {tier.summary}
+                    </p>
+
+                    <div className="mt-5 border-b border-current/10 pb-5">
+                      {tier.monthlyPrice !== null ? (
+                        <>
+                          <div className="flex items-baseline gap-1">
+                            <span className="text-4xl font-extrabold tracking-tight">
+                              $
+                              {yearly
+                                ? tier.yearlyMonthlyEquivalent
+                                : tier.monthlyPrice}
+                            </span>
+                            <span
+                              className={`text-xs font-semibold ${
+                                isFeatured ? "text-primary-100" : "text-carbon-500"
+                              }`}
+                            >
+                              / seat / mo
+                            </span>
+                          </div>
+                          <div
+                            className={`mt-1 text-[11px] font-medium ${
+                              isFeatured ? "text-primary-100" : "text-carbon-500"
+                            }`}
+                          >
+                            {yearly
+                              ? `Billed $${tier.yearlyPrice}/seat yearly`
+                              : `Or $${tier.yearlyPrice}/seat billed yearly`}
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <div className="text-3xl font-extrabold tracking-tight">
+                            Custom
+                          </div>
+                          <div className="mt-1 text-[11px] font-medium text-carbon-500">
+                            Tailored seat pools &amp; SLAs
+                          </div>
+                        </>
+                      )}
+                    </div>
+
+                    <ul className="mt-5 space-y-2.5 text-xs">
+                      {tier.highlights.map((feat) => (
+                        <li key={feat} className="flex items-start gap-2">
+                          <Check
+                            className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
+                              isFeatured ? "text-white" : "text-primary-1000"
+                            }`}
+                          />
+                          <span
+                            className={
+                              isFeatured ? "text-white/95" : "text-carbon-700"
+                            }
+                          >
+                            {feat}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <a
+                    href={tier.ctaHref}
+                    className={`mt-7 inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-xs font-extrabold transition-all sm:text-sm ${
+                      isFeatured
+                        ? "bg-white text-primary-1000 shadow-md hover:bg-primary-50"
+                        : "bg-primary-1000 text-white hover:bg-primary-900"
+                    }`}
+                  >
+                    {tier.ctaLabel}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Interactive Mixed-Seat Workspace Budget Builder (Company Profile Page 7) */}
+          <div className="airsend-soft-shadow mt-12 rounded-3xl border border-primary-200 bg-white p-6 sm:p-9">
+            <div className="flex flex-col justify-between gap-4 border-b border-carbon-100 pb-6 lg:flex-row lg:items-center">
+              <div>
+                <div className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wider text-primary-1000 uppercase">
+                  <Calculator className="h-4 w-4" />
+                  Interactive Mixed-Plan Budget Builder
+                </div>
+                <h3 className="mt-1 text-xl font-extrabold text-carbon-1000 sm:text-2xl">
+                  Build a mixed mailbox budget for your team
+                </h3>
+              </div>
+
+              {/* 1-Click Team Presets */}
+              <div className="flex flex-wrap gap-2">
+                {PRESETS.map((preset) => (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() => {
+                      setStarterSeats(preset.starter);
+                      setGrowthSeats(preset.growth);
+                      setBusinessSeats(preset.business);
+                    }}
+                    className="rounded-xl border border-primary-200 bg-primary-50/70 px-3 py-1.5 text-xs font-bold text-primary-1000 transition-colors hover:bg-primary-1000 hover:text-white"
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-6 grid items-center gap-8 lg:grid-cols-12">
+              <div className="grid gap-4 sm:grid-cols-3 lg:col-span-8">
+                {[
+                  {
+                    name: "Starter Seats",
+                    sub: "$2/mo · 5 GB Office Mail",
+                    value: starterSeats,
+                    set: setStarterSeats,
+                  },
+                  {
+                    name: "Growth Seats",
+                    sub: "$5/mo · 15 GB + Group Mail",
+                    value: growthSeats,
+                    set: setGrowthSeats,
+                  },
+                  {
+                    name: "Business Seats",
+                    sub: "$15/mo · 50 GB Large Files",
+                    value: businessSeats,
+                    set: setBusinessSeats,
+                  },
+                ].map((ctrl) => (
+                  <div
+                    key={ctrl.name}
+                    className="rounded-2xl border border-carbon-100 bg-carbon-50/60 p-4"
+                  >
+                    <div className="text-sm font-extrabold text-carbon-1000">
+                      {ctrl.name}
+                    </div>
+                    <div className="mt-0.5 text-[11px] font-medium text-carbon-500">
+                      {ctrl.sub}
+                    </div>
+                    <div className="mt-4 flex items-center justify-between rounded-xl border border-carbon-200 bg-white p-1.5">
+                      <button
+                        type="button"
+                        onClick={() => ctrl.set(Math.max(0, ctrl.value - 1))}
+                        aria-label={`Decrease ${ctrl.name}`}
+                        className="flex h-8 w-8 items-center justify-center rounded-lg bg-carbon-50 text-carbon-800 hover:bg-primary-50 hover:text-primary-1000"
+                      >
+                        <Minus className="h-4 w-4" />
+                      </button>
+                      <span className="font-mono text-lg font-extrabold text-carbon-1000">
+                        {ctrl.value}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => ctrl.set(ctrl.value + 1)}
+                        aria-label={`Increase ${ctrl.name}`}
+                        className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-50 text-primary-1000 hover:bg-primary-1000 hover:text-white"
+                      >
+                        <Plus className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Calculated Quote Summary */}
+              <div className="rounded-2xl border border-primary-200 bg-primary-50/80 p-5 lg:col-span-4">
+                <div className="flex items-center justify-between text-xs font-bold text-carbon-600">
+                  <span>Estimated Total ({totalSeats} seats)</span>
+                  <span className="text-primary-1000">
+                    {yearly ? "Yearly (-16%)" : "Monthly"}
+                  </span>
+                </div>
+                <div className="mt-2 flex items-baseline gap-1.5">
+                  <span className="text-3xl font-extrabold text-carbon-1000 sm:text-4xl">
+                    ${monthlySubtotal.toFixed(yearly ? 2 : 0)}
+                  </span>
+                  <span className="text-xs font-semibold text-carbon-600">
+                    / month
+                  </span>
+                </div>
+                {yearly && (
+                  <div className="mt-1 text-xs font-medium text-carbon-600">
+                    Billed ${annualBilledTotal} annually on one invoice
+                  </div>
+                )}
+                {monthlySavings > 0 && (
+                  <div className="mt-2.5 inline-flex items-center gap-1 rounded-lg bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
+                    Save ${monthlySavings.toFixed(0)}/mo vs. putting all {totalSeats} staff on $15 plans
+                  </div>
+                )}
+                <div className="mt-4 flex items-center gap-2">
+                  <a
+                    href={BRAND.portals.workspaceRegister}
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary-1000 px-4 py-2.5 text-xs font-extrabold text-white hover:bg-primary-900"
+                  >
+                    Start This Workspace
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </a>
+                  <Link
+                    href="/pricing"
+                    className="rounded-xl border border-primary-200 bg-white px-3 py-2.5 text-xs font-bold text-primary-1000 hover:bg-primary-50"
+                  >
+                    Full Matrix
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 9: Zoho-Inspired Connected 4-Step Migration Stepper + 5-Check Pilot */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <span className="inline-block rounded-full bg-primary-50 px-3.5 py-1 text-xs font-bold tracking-wider text-primary-1000 uppercase">
+              Zero-Downtime Switch
+            </span>
+            <h2 className="mt-3 text-3xl leading-tight font-extrabold tracking-[-0.02em] text-carbon-1000 sm:text-4xl">
+              Move your existing addresses to AirSend{" "}
+              <span className="text-primary-1000">in four calm steps.</span>
+            </h2>
+          </div>
+          <Link
+            href="/migration"
+            className="inline-flex items-center gap-2 self-start rounded-xl border border-primary-200 bg-primary-50 px-4 py-2.5 text-xs font-extrabold text-primary-1000 transition-colors hover:bg-primary-1000 hover:text-white"
+          >
+            <ClipboardCheck className="h-4 w-4" />
+            View 5-Check Team Pilot Guide
+          </Link>
+        </div>
+
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {MIGRATION_STEPS.map((st, idx) => (
+            <div
+              key={st.num}
+              className="relative rounded-3xl border border-carbon-100 bg-carbon-50/50 p-6"
+            >
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary-1000 font-mono text-sm font-extrabold text-white shadow-sm">
+                  {st.num}
+                </span>
+                {idx < MIGRATION_STEPS.length - 1 && (
+                  <div className="hidden h-0.5 flex-1 bg-primary-200 lg:block" />
+                )}
+              </div>
+              <h3 className="mt-5 text-base font-extrabold text-carbon-1000">
+                {st.title}
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-carbon-600">
+                {st.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Section 10: Zoho-Inspired "With AirSend vs. Typical Email Hosts" Pill Comparison */}
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24">
+        <div className="rounded-[32px] border border-primary-100 bg-primary-50/60 p-6 sm:p-10 lg:p-12">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-2xl leading-tight font-extrabold text-carbon-1000 sm:text-3xl">
+              Switching takes an afternoon.{" "}
+              <span className="text-primary-1000">
+                Overpaying costs you every month.
+              </span>
+            </h2>
+          </div>
+
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            {/* Left: With AirSend */}
+            <div className="rounded-3xl border border-primary-200 bg-white p-6 shadow-sm">
+              <div className="flex items-center gap-2 text-sm font-extrabold text-primary-1000">
+                <img src="/brand/Fav.png" alt="" className="h-5 w-5" />
+                With AirSend
+              </div>
+              <div className="mt-4 space-y-2.5">
+                {WITH_AIRSEND.map((point) => (
+                  <div
+                    key={point}
+                    className="flex items-start gap-2.5 rounded-xl bg-primary-50/80 px-3.5 py-2.5 text-xs font-semibold text-carbon-900"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary-1000" />
+                    <span>{point}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right: Without AirSend */}
+            <div className="rounded-3xl border border-carbon-200/80 bg-white/80 p-6">
+              <div className="text-sm font-extrabold text-carbon-600">
+                Typical Uniform-Tier Email Hosts
+              </div>
+              <div className="mt-4 space-y-2.5">
+                {WITHOUT_AIRSEND.map((point) => (
+                  <div
+                    key={point}
+                    className="flex items-start gap-2.5 rounded-xl border border-carbon-100 bg-carbon-50/70 px-3.5 py-2.5 text-xs font-medium text-carbon-600"
+                  >
+                    <X className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+                    <span>{point}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 11A: Buyer Questions Accordion */}
+      <section className="mx-auto max-w-4xl px-4 pb-16 sm:px-6 lg:pb-24">
+        <div className="text-center">
+          <span className="inline-block rounded-full bg-primary-50 px-3.5 py-1 text-xs font-bold tracking-wider text-primary-1000 uppercase">
+            Practical Questions Before You Commit
+          </span>
+          <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.02em] text-carbon-1000">
+            Straight answers on seats, apps, and ownership
+          </h2>
+        </div>
+
+        <div className="mt-8 divide-y divide-carbon-100 rounded-3xl border border-carbon-200/80 bg-white px-6">
+          {HOME_FAQS.map((item, idx) => {
+            const expanded = openFaq === idx;
+            return (
+              <div key={item.q} className="py-5">
+                <button
+                  type="button"
+                  onClick={() => setOpenFaq(expanded ? -1 : idx)}
+                  className="flex w-full items-center justify-between gap-4 text-left text-sm font-extrabold text-carbon-1000 sm:text-base"
+                  aria-expanded={expanded}
+                >
+                  <span>{item.q}</span>
+                  <ChevronDown
+                    className={`h-5 w-5 shrink-0 text-primary-1000 transition-transform ${
+                      expanded ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+                {expanded && (
+                  <p className="mt-3 text-sm leading-relaxed text-carbon-600">
+                    {item.a}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-5 text-center">
+          <Link
+            href="/faq"
+            className="inline-flex items-center gap-1.5 text-xs font-extrabold text-primary-1000 hover:underline"
+          >
+            Read all buyer questions &amp; technical answers
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      </section>
+
+      {/* Section 11B: Reference A & B Vibrant Solid #0061FF Closing CTA Banner */}
+      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+        <div className="airsend-blue-card relative overflow-hidden rounded-[32px] px-6 py-12 text-white sm:px-12 lg:py-16">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold text-white">
+                Start with a 1-Seat + 1-Group Team Pilot
+              </span>
+              <h2 className="mt-4 text-3xl leading-tight font-extrabold tracking-[-0.02em] sm:text-4xl">
+                Start with the way your team actually works.
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-primary-100 sm:text-base">
+                Connect your domain, test Group Mail replies and Outbox scheduling with real correspondence, or talk directly with our team about moving existing mailboxes.
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                <a
+                  href={BRAND.portals.workspaceRegister}
+                  className="inline-flex items-center gap-2 rounded-2xl bg-white px-7 py-4 text-sm font-extrabold text-primary-1000 shadow-lg transition-transform hover:-translate-y-0.5"
+                >
+                  Create Your Workspace
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/10 px-6 py-4 text-sm font-bold text-white backdrop-blur-xs transition-colors hover:bg-white/20"
+                >
+                  Talk to Sales &amp; Migration
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Angled Device / Pilot Verification Card (Reference B Pattern) */}
+            <div className="lg:col-span-5">
+              <div className="rotate-1 rounded-2xl border border-white/20 bg-white p-5 text-carbon-1000 shadow-2xl">
+                <div className="flex items-center justify-between border-b border-carbon-100 pb-3">
+                  <div className="flex items-center gap-2.5">
+                    <img
+                      src="/brand/app-icon-blue.png"
+                      alt="AirSend"
+                      className="h-9 w-9 rounded-xl"
+                    />
+                    <div>
+                      <div className="text-xs font-extrabold text-carbon-1000">
+                        5-Check Team Pilot Ready
+                      </div>
+                      <div className="text-[11px] text-carbon-500">
+                        www.airsend.org · {BRAND.emails.info}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                    Live Today
+                  </span>
+                </div>
+
+                <ul className="mt-3.5 space-y-2 text-xs font-semibold text-carbon-700">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-primary-1000" />
+                    Reply from orders@ &amp; verify external From header
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-primary-1000" />
+                    Schedule &amp; edit queued mail in Outbox
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-primary-1000" />
+                    Trace SMTP 250 acceptance in Delivery timeline
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-primary-1000" />
+                    Audit &amp; revoke a 4-hour test mailbox grant
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

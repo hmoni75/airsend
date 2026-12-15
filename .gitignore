@@ -6,8 +6,11 @@
 
 # Dependencies & Build
 node_modules/
+.next/
+out/
 dist/
 .cache/
+next-env.d.ts
 
 # Python
 __pycache__/
