@@ -140,6 +140,18 @@ const PLANNED_PAGES: Record<
       `Commercial & service enquiries: ${BRAND.emails.info}`,
     ],
   },
+  download: {
+    pageNum: "Page 11 · Final Roadmap Step",
+    title: "Download AirSend App",
+    subtitle:
+      "Official desktop and mobile installers for AirSend—planned to be completed once all core pages are done, ready to host your downloadable builds across every platform.",
+    bullets: [
+      "macOS Downloads: For Mac (Apple Silicon M1–M4 .dmg) & For Mac (Intel .dmg)",
+      "Windows & Linux Downloads: Windows (x64 / ARM64 .exe & IT .msi) + Linux (.deb, .rpm, .AppImage)",
+      "Mobile Downloads: Android (Google Play & Direct signed .apk) + iOS & iPadOS (App Store)",
+      "SHA-256 checksum verification, release notes & encrypted offline database specs",
+    ],
+  },
 };
 
 export async function generateStaticParams() {

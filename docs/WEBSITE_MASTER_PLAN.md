@@ -16,3 +16,20 @@
 - **Page 8 (`/partners`)**: IT Partners, MSPs & Partner Console — *Pending instruction*
 - **Page 9 (`/contact`)**: Interactive Sales, Migration & Support Enquiry Page — *Pending instruction*
 - **Page 10 (`/faq`, `/privacy`, `/terms`)**: Searchable Buyer FAQ & Legal Pages — *Pending instruction*
+- **Page 11 (`/download`)**: Download AirSend App Hub (to be completed after all core pages are done) — *Planned*
+
+## 3. Download Page Blueprint (`Page 11` — `/download`)
+1. **Smart OS-Detecting Hero + Official App Icons (`App Icon_01/02/03.png`)**:
+   - Auto-detects visitor OS to surface the primary 1-click download CTA while linking to all platform installers below, alongside current release version & build date.
+2. **Desktop Direct-Download Cards (Hosted Installers)**:
+   - **macOS (Apple Silicon — M1/M2/M3/M4)**: `.dmg` installer & `.zip`
+   - **macOS (Intel — x86_64)**: `.dmg` installer & `.zip`
+   - **Windows**: `64-bit (x64)` `.exe`, enterprise `.msi` (for IT deployment), and `ARM64`
+   - **Linux**: `.deb` (Ubuntu/Debian), `.rpm` (Fedora/RHEL), and `.AppImage` / `.tar.gz`
+3. **Mobile Download Cards**:
+   - **Android**: Google Play Store badge + Direct signed `.apk` download file
+   - **iOS & iPadOS**: Apple App Store badge + QR code quick-install
+4. **Verification, Offline Security & IT Deployment**:
+   - Copyable **SHA-256 checksums** & code-signing details for every uploaded installer file.
+   - Highlights **AirSend Desktop's Encrypted Native Offline Database** (offline search, drafts, queued replies) and enrolled-device remote wipe.
+   - Minimum OS requirements, release changelog, and quick links to **Webmail (`mail.airsend.org`)** & **IMAP/SMTP App Password setup**.

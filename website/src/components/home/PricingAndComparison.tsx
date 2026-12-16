@@ -199,17 +199,17 @@ export function PricingAndComparison() {
             </div>
           </div>
 
-          {/* 4-Card Pricing Row with Reference A Solid #0061FF Center Highlight */}
+          {/* 4-Card Pricing Row with Reference A Solid #0061FF Center Highlight & Lite Hover */}
           <div className="mt-11 grid items-stretch gap-5 lg:grid-cols-4">
             {PRICING_TIERS.map((tier) => {
               const isFeatured = Boolean(tier.featured);
               return (
                 <div
                   key={tier.id}
-                  className={`flex flex-col justify-between rounded-3xl p-6 transition-transform duration-200 sm:p-7 ${
+                  className={`group flex flex-col justify-between rounded-3xl p-6 transition-all duration-300 ease-out sm:p-7 ${
                     isFeatured
-                      ? "airsend-blue-card relative text-white shadow-[0_24px_60px_-12px_rgba(0,97,255,0.45)] lg:-translate-y-3"
-                      : "airsend-soft-shadow border border-carbon-100 bg-white text-carbon-1000"
+                      ? "airsend-blue-card relative text-white shadow-[0_24px_60px_-12px_rgba(0,97,255,0.45)] hover:-translate-y-1.5 hover:shadow-[0_30px_68px_-12px_rgba(0,97,255,0.58)] lg:-translate-y-3 lg:hover:-translate-y-4"
+                      : "airsend-soft-shadow border border-carbon-100 bg-white text-carbon-1000 hover:-translate-y-1 hover:border-primary-200 hover:shadow-[0_18px_44px_-12px_rgba(0,97,255,0.14)]"
                   }`}
                 >
                   <div>
@@ -306,7 +306,7 @@ export function PricingAndComparison() {
                     }`}
                   >
                     {tier.ctaLabel}
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                   </a>
                 </div>
               );
@@ -369,7 +369,7 @@ export function PricingAndComparison() {
                 ].map((ctrl) => (
                   <div
                     key={ctrl.name}
-                    className="rounded-2xl border border-carbon-100 bg-carbon-50/60 p-4"
+                    className="rounded-2xl border border-carbon-100 bg-carbon-50/60 p-4 transition-all duration-200 hover:border-primary-200 hover:bg-primary-50/35"
                   >
                     <div className="text-sm font-extrabold text-carbon-1000">
                       {ctrl.name}
@@ -541,16 +541,19 @@ export function PricingAndComparison() {
               </thead>
               <tbody className="divide-y divide-carbon-100 text-xs">
                 {BENCHMARK_ROWS.map((row) => (
-                  <tr key={row.criterion} className="transition-colors hover:bg-carbon-50/30">
+                  <tr
+                    key={row.criterion}
+                    className="group transition-colors duration-200 hover:bg-primary-50/30"
+                  >
                     <td className="px-6 py-4">
-                      <div className="text-sm font-bold text-carbon-1000">
+                      <div className="text-sm font-bold text-carbon-1000 transition-colors duration-200 group-hover:text-primary-1000">
                         {row.criterion}
                       </div>
                       <div className="mt-0.5 text-[11px] text-carbon-500">
                         {row.sub}
                       </div>
                     </td>
-                    <td className="border-x border-primary-100 bg-primary-50/45 px-6 py-4">
+                    <td className="border-x border-primary-100 bg-primary-50/45 px-6 py-4 transition-colors duration-200 group-hover:bg-primary-100/55">
                       <div className="inline-flex items-center gap-1.5 font-extrabold text-primary-1000">
                         <CheckCircle2 className="h-4 w-4 shrink-0" />
                         <span>{row.airsend}</span>

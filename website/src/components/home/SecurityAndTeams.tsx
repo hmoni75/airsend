@@ -78,19 +78,19 @@ export function SecurityAndTeams() {
       {/* Section 6: Proton + Infomaniak Style Security & Real Editorial Workplace Photo */}
       <section className="border-y border-primary-100 bg-primary-50/50 py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            {/* Left: Editorial Workplace Photo + Tangible Floating Privacy Micro-Cards */}
-            <div className="relative lg:col-span-6">
-              <div className="overflow-hidden rounded-3xl border border-primary-100 bg-white shadow-xl">
+          <div className="grid items-stretch gap-12 lg:grid-cols-12">
+            {/* Left: Full-Height Editorial Workplace Photo + Tangible Floating Privacy Micro-Cards */}
+            <div className="relative flex flex-col lg:col-span-6">
+              <div className="relative h-[400px] w-full overflow-hidden rounded-3xl border border-primary-100 bg-white shadow-xl sm:h-[460px] lg:h-full lg:min-h-[580px] lg:flex-1">
                 <img
                   src="/images/security-workplace.jpg"
                   alt="Operations lead reviewing secure business correspondence on laptop"
-                  className="h-[380px] w-full object-cover sm:h-[440px]"
+                  className="h-full w-full object-cover object-center lg:absolute lg:inset-0"
                 />
               </div>
 
               {/* Floating Card 1: Top-Left Tracker & HTML Shield */}
-              <div className="airsend-soft-shadow mt-4 rounded-2xl border border-primary-100 bg-white/95 p-3.5 backdrop-blur-md sm:absolute sm:top-5 sm:left-5 sm:mt-0 sm:max-w-[270px]">
+              <div className="airsend-soft-shadow z-10 mt-4 rounded-2xl border border-primary-100 bg-white/95 p-3.5 backdrop-blur-md sm:absolute sm:top-6 sm:left-6 sm:mt-0 sm:max-w-[275px]">
                 <div className="flex items-start gap-2.5">
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary-1000 text-white">
                     <EyeOff className="h-4 w-4" />
@@ -107,7 +107,7 @@ export function SecurityAndTeams() {
               </div>
 
               {/* Floating Card 2: Bottom-Right 4-Hour Audited Access */}
-              <div className="airsend-soft-shadow mt-3 rounded-2xl border border-primary-100 bg-white/95 p-4 backdrop-blur-md sm:absolute sm:right-5 sm:bottom-5 sm:mt-0 sm:max-w-[310px]">
+              <div className="airsend-soft-shadow z-10 mt-3 rounded-2xl border border-primary-100 bg-white/95 p-4 backdrop-blur-md sm:absolute sm:right-6 sm:bottom-6 sm:mt-0 sm:max-w-[315px]">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-primary-1000">
                     <Clock className="h-3.5 w-3.5" />
@@ -190,19 +190,19 @@ export function SecurityAndTeams() {
             return (
               <div
                 key={item.tag}
-                className="airsend-soft-shadow flex flex-col justify-between rounded-3xl border border-carbon-100 bg-white p-7"
+                className="group airsend-soft-shadow flex flex-col justify-between rounded-3xl border border-carbon-100 bg-white p-7 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary-200 hover:shadow-[0_18px_44px_-12px_rgba(0,97,255,0.14)]"
               >
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="rounded-full bg-primary-50 px-3 py-1 text-xs font-bold text-primary-1000">
                       {item.tag}
                     </span>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary-1000">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary-1000 transition-colors duration-300 group-hover:bg-primary-1000 group-hover:text-white">
                       <Icon className="h-5 w-5" />
                     </div>
                   </div>
 
-                  <h3 className="mt-5 text-xl leading-snug font-extrabold text-carbon-1000">
+                  <h3 className="mt-5 text-xl leading-snug font-extrabold text-carbon-1000 transition-colors duration-200 group-hover:text-primary-1000">
                     {item.title}
                   </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-carbon-600">
@@ -210,7 +210,7 @@ export function SecurityAndTeams() {
                   </p>
 
                   {/* Concrete Seat & Cost Blueprint Widget */}
-                  <div className="mt-5 space-y-2 rounded-2xl border border-primary-100 bg-primary-50/55 p-4 text-xs">
+                  <div className="mt-5 space-y-2 rounded-2xl border border-primary-100 bg-primary-50/55 p-4 text-xs transition-colors duration-300 group-hover:border-primary-200 group-hover:bg-primary-50/85">
                     {item.blueprint.map((row) => (
                       <div
                         key={row.label}
@@ -232,7 +232,7 @@ export function SecurityAndTeams() {
                   className="mt-6 inline-flex items-center gap-1.5 text-xs font-extrabold text-primary-1000 hover:underline"
                 >
                   {item.cta}
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
               </div>
             );

@@ -9,9 +9,9 @@ const FOOTER_COLUMNS = [
     links: [
       { label: "Features Catalogue", href: "/features" },
       { label: "Packages by Employee", href: "/features#packages" },
-      { label: "Group Mail (orders@, sales@)", href: "/features#group-mail" },
+      { label: "Group Mail", href: "/features#group-mail" },
       { label: "Outbox Email Scheduler", href: "/features#scheduler" },
-      { label: "Contact Manager (CSV/vCard)", href: "/features#contacts" },
+      { label: "Contact Manager", href: "/features#contacts" },
       { label: "Opt-In AI Writing Assistant", href: "/features#ai" },
     ],
   },
@@ -30,22 +30,8 @@ const FOOTER_COLUMNS = [
     heading: "Switch & Evaluate",
     links: [
       { label: "Plans & Seat Calculator", href: "/pricing" },
-      { label: "4-Step Domain Migration", href: "/migration" },
-      { label: "5-Check Team Pilot Guide", href: "/migration#pilot" },
-      { label: "Switch from Google Workspace", href: "/migration#providers" },
-      { label: "Switch from Microsoft 365", href: "/migration#providers" },
+      { label: "Migration", href: "/migration" },
       { label: "Buyer FAQ", href: "/faq" },
-    ],
-  },
-  {
-    heading: "Security & Partners",
-    links: [
-      { label: "Security Architecture", href: "/security" },
-      { label: "4-Hour Mailbox Access Rule", href: "/security#mailbox-access" },
-      { label: "IT Partner Programme", href: "/partners" },
-      { label: "Contact Sales & Support", href: "/contact" },
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms of Service", href: "/terms" },
     ],
   },
 ];
@@ -111,7 +97,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6 py-14">
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Brand & Official Contact Column */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-5">
             <Link href="/" className="inline-block">
               <img
                 src="/brand/Logo_Dark.svg"
@@ -131,7 +117,7 @@ export function Footer() {
                 </span>
                 <a
                   href={`mailto:${BRAND.emails.info}`}
-                  className="font-semibold text-carbon-1000 transition-colors hover:text-primary-1000"
+                  className="font-semibold text-carbon-1000 underline-offset-4 transition-colors hover:text-primary-1000 hover:underline"
                 >
                   {BRAND.emails.info}
                 </a>
@@ -142,7 +128,7 @@ export function Footer() {
                 </span>
                 <a
                   href={`mailto:${BRAND.emails.support}`}
-                  className="font-semibold text-carbon-1000 transition-colors hover:text-primary-1000"
+                  className="font-semibold text-carbon-1000 underline-offset-4 transition-colors hover:text-primary-1000 hover:underline"
                 >
                   {BRAND.emails.support}
                 </a>
@@ -178,10 +164,10 @@ export function Footer() {
             </div>
           </div>
 
-          {/* 4 Structured Sitemap Columns */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
+          {/* 3 Structured Sitemap Columns */}
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:col-span-7">
             {FOOTER_COLUMNS.map((col) => (
-              <div key={col.heading}>
+              <div key={col.heading} className="flex flex-col">
                 <h3 className="text-xs font-bold tracking-wider text-carbon-1000 uppercase">
                   {col.heading}
                 </h3>
@@ -190,13 +176,37 @@ export function Footer() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-sm text-carbon-600 transition-colors hover:text-primary-1000"
+                        className="text-sm text-carbon-600 underline-offset-4 transition-colors hover:text-primary-1000 hover:underline"
                       >
                         {link.label}
                       </Link>
                     </li>
                   ))}
                 </ul>
+
+                {col.heading === "Switch & Evaluate" && (
+                  <div className="mt-6">
+                    <Link
+                      href="/download"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-primary-200 bg-primary-100/85 px-4 py-3 text-xs font-extrabold text-primary-1000 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-1000 hover:bg-primary-1000 hover:text-white hover:shadow-[0_10px_22px_-6px_rgba(0,97,255,0.45)] sm:w-auto"
+                    >
+                      <svg
+                        className="h-4 w-4 shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                      </svg>
+                      Download AirSend App
+                    </Link>
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -208,21 +218,21 @@ export function Footer() {
             <span className="font-bold text-carbon-900">Direct Sign-In Portals:</span>
             <a
               href={BRAND.portals.webmail}
-              className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 font-semibold text-carbon-800 shadow-2xs transition-colors hover:text-primary-1000"
+              className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 font-semibold text-carbon-800 underline-offset-4 shadow-2xs transition-colors hover:text-primary-1000 hover:underline"
             >
               Webmail (mail.airsend.org)
               <ArrowUpRight className="h-3 w-3" />
             </a>
             <a
               href={BRAND.portals.workspaceLogin}
-              className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 font-semibold text-carbon-800 shadow-2xs transition-colors hover:text-primary-1000"
+              className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 font-semibold text-carbon-800 underline-offset-4 shadow-2xs transition-colors hover:text-primary-1000 hover:underline"
             >
               Workspace Admin
               <ArrowUpRight className="h-3 w-3" />
             </a>
             <a
               href={BRAND.portals.partnerLogin}
-              className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 font-semibold text-carbon-800 shadow-2xs transition-colors hover:text-primary-1000"
+              className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 font-semibold text-carbon-800 underline-offset-4 shadow-2xs transition-colors hover:text-primary-1000 hover:underline"
             >
               Partner Console
               <ArrowUpRight className="h-3 w-3" />
@@ -238,16 +248,28 @@ export function Footer() {
         <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-carbon-100 pt-6 text-xs text-carbon-500 sm:flex-row">
           <p>© {new Date().getFullYear()} AirSend ({BRAND.domain}). All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-5">
-            <Link href="/privacy" className="hover:text-primary-1000">
+            <Link
+              href="/privacy"
+              className="underline-offset-4 transition-colors hover:text-primary-1000 hover:underline"
+            >
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-primary-1000">
+            <Link
+              href="/terms"
+              className="underline-offset-4 transition-colors hover:text-primary-1000 hover:underline"
+            >
               Terms of Service
             </Link>
-            <Link href="/security" className="hover:text-primary-1000">
+            <Link
+              href="/security"
+              className="underline-offset-4 transition-colors hover:text-primary-1000 hover:underline"
+            >
               Security &amp; Oversight
             </Link>
-            <Link href="/faq" className="hover:text-primary-1000">
+            <Link
+              href="/faq"
+              className="underline-offset-4 transition-colors hover:text-primary-1000 hover:underline"
+            >
               FAQ
             </Link>
           </div>
