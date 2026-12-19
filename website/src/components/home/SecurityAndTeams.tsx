@@ -1,16 +1,18 @@
 import React from "react";
 import Link from "next/link";
 import {
-  ShieldCheck,
-  Clock,
-  FileCheck2,
-  EyeOff,
   ArrowRight,
-  Lock,
   Building2,
   Palette,
   Briefcase,
 } from "lucide-react";
+import {
+  ShieldCheckFillIcon,
+  ClockFillIcon,
+  FileCheckFillIcon,
+  EyeOffFillIcon,
+  LockFillIcon,
+} from "@/components/icons/FillIcons";
 
 const ACCESS_GOVERNANCE_ROWS = [
   {
@@ -80,23 +82,27 @@ export function SecurityAndTeams() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid items-stretch gap-12 lg:grid-cols-12">
             {/* Left: Full-Height Editorial Workplace Photo + Tangible Floating Privacy Micro-Cards */}
-            <div className="relative flex flex-col lg:col-span-6">
+            <div data-reveal="left" className="group relative flex flex-col lg:col-span-6">
               <div className="relative h-[400px] w-full overflow-hidden rounded-3xl border border-primary-100 bg-white shadow-xl sm:h-[460px] lg:h-full lg:min-h-[580px] lg:flex-1">
                 <img
                   src="/images/security-workplace.jpg"
                   alt="Operations lead reviewing secure business correspondence on laptop"
-                  className="h-full w-full object-cover object-center lg:absolute lg:inset-0"
+                  className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.035] lg:absolute lg:inset-0"
                 />
               </div>
 
               {/* Floating Card 1: Top-Left Tracker & HTML Shield */}
-              <div className="airsend-soft-shadow z-10 mt-4 rounded-2xl border border-primary-100 bg-white/95 p-3.5 backdrop-blur-md sm:absolute sm:top-6 sm:left-6 sm:mt-0 sm:max-w-[275px]">
+              <div
+                data-reveal="up"
+                data-delay="140"
+                className="airsend-soft-shadow z-10 mt-4 rounded-2xl border border-primary-100 bg-white/95 p-3.5 backdrop-blur-md sm:absolute sm:top-6 sm:left-6 sm:mt-0 sm:max-w-[275px]"
+              >
                 <div className="flex items-start gap-2.5">
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary-1000 text-white">
-                    <EyeOff className="h-4 w-4" />
+                    <EyeOffFillIcon className="h-4 w-4" />
                   </div>
                   <div>
-                    <div className="text-xs font-extrabold text-carbon-1000">
+                    <div className="text-[13px] font-extrabold text-carbon-1000">
                       Isolated HTML &amp; Tracker Block
                     </div>
                     <p className="mt-0.5 text-[11px] leading-snug text-carbon-600">
@@ -107,26 +113,30 @@ export function SecurityAndTeams() {
               </div>
 
               {/* Floating Card 2: Bottom-Right 4-Hour Audited Access */}
-              <div className="airsend-soft-shadow z-10 mt-3 rounded-2xl border border-primary-100 bg-white/95 p-4 backdrop-blur-md sm:absolute sm:right-6 sm:bottom-6 sm:mt-0 sm:max-w-[315px]">
+              <div
+                data-reveal="up"
+                data-delay="220"
+                className="airsend-soft-shadow z-10 mt-3 rounded-2xl border border-primary-100 bg-white/95 p-4 backdrop-blur-md sm:absolute sm:right-6 sm:bottom-6 sm:mt-0 sm:max-w-[315px]"
+              >
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-primary-1000">
-                    <Clock className="h-3.5 w-3.5" />
+                    <ClockFillIcon className="h-3.5 w-3.5 shrink-0" />
                     Read-Only Grant · Max 4 Hours
                   </span>
                   <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
                     Linked-Hash Logged
                   </span>
                 </div>
-                <p className="mt-1.5 text-xs font-semibold text-carbon-900">
+                <p className="mt-1.5 text-[13px] font-semibold text-carbon-900">
                   1 requester · 1 mailbox · Owner-approved &amp; revocable early
                 </p>
               </div>
             </div>
 
             {/* Right: "Who Controls Access to Company Mail?" Governance Story */}
-            <div className="lg:col-span-6">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-primary-200 bg-white px-3.5 py-1 text-xs font-bold tracking-wider text-primary-1000 uppercase">
-                <ShieldCheck className="h-3.5 w-3.5" />
+            <div data-reveal="right" className="lg:col-span-6">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-primary-200 bg-white px-3.5 py-1 text-[13px] font-bold tracking-wider text-primary-1000 uppercase">
+                <ShieldCheckFillIcon className="h-3.5 w-3.5 shrink-0" />
                 Verifiable Security &amp; Oversight
               </span>
               <h2 className="mt-4 text-3xl leading-tight font-extrabold tracking-[-0.02em] text-carbon-1000 sm:text-4xl">
@@ -137,17 +147,21 @@ export function SecurityAndTeams() {
                 Administrative roles govern domains, seats, and delivery—not reading private inboxes. Viewing an employee&apos;s messages through an admin console requires a separate, time-capped grant recorded in a tamper-evident hash-chained audit trail.
               </p>
 
-              <div className="mt-6 space-y-3">
+              <div
+                data-stagger="80"
+                data-stagger-variant="up"
+                className="mt-6 space-y-3"
+              >
                 {ACCESS_GOVERNANCE_ROWS.map((row) => (
                   <div
                     key={row.actor}
                     className="rounded-2xl border border-primary-100 bg-white p-4"
                   >
                     <div className="flex items-center gap-2 text-sm font-extrabold text-carbon-1000">
-                      <Lock className="h-4 w-4 text-primary-1000" />
+                      <LockFillIcon className="h-4 w-4 shrink-0 text-primary-1000" />
                       {row.actor}
                     </div>
-                    <p className="mt-1 text-xs leading-relaxed text-carbon-600">
+                    <p className="mt-1 text-[13px] leading-relaxed text-carbon-600">
                       {row.rule}
                     </p>
                   </div>
@@ -162,8 +176,8 @@ export function SecurityAndTeams() {
                   Inspect Security Architecture
                   <ArrowRight className="h-4 w-4" />
                 </Link>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-carbon-600">
-                  <FileCheck2 className="h-4 w-4 text-emerald-700" />
+                <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-carbon-600">
+                  <FileCheckFillIcon className="h-4 w-4 shrink-0 text-emerald-700" />
                   PostgreSQL RLS isolation · No personal data sold
                 </span>
               </div>
@@ -175,16 +189,23 @@ export function SecurityAndTeams() {
       {/* Section 7: Where the Combination Pays Off (3 Real Business Archetypes) */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-block rounded-full bg-primary-50 px-3.5 py-1 text-xs font-bold tracking-wider text-primary-1000 uppercase">
+          <span
+            data-reveal="up"
+            className="inline-block rounded-full bg-primary-50 px-3.5 py-1 text-[13px] font-bold tracking-wider text-primary-1000 uppercase"
+          >
             Built for Real Workloads
           </span>
-          <h2 className="mt-3 text-3xl leading-tight font-extrabold tracking-[-0.02em] text-carbon-1000 sm:text-4xl">
+          <h2
+            data-reveal="up"
+            data-delay="85"
+            className="mt-3 text-3xl leading-tight font-extrabold tracking-[-0.02em] text-carbon-1000 sm:text-4xl"
+          >
             Where per-employee plans &amp; Group Mail{" "}
             <span className="text-primary-1000">pay off immediately.</span>
           </h2>
         </div>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+        <div data-stagger="90" className="mt-10 grid gap-6 lg:grid-cols-3">
           {TEAM_SCENARIOS.map((item) => {
             const Icon = item.icon;
             return (
@@ -194,7 +215,7 @@ export function SecurityAndTeams() {
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="rounded-full bg-primary-50 px-3 py-1 text-xs font-bold text-primary-1000">
+                    <span className="rounded-full bg-primary-50 px-3 py-1 text-[13px] font-bold text-primary-1000">
                       {item.tag}
                     </span>
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary-1000 transition-colors duration-300 group-hover:bg-primary-1000 group-hover:text-white">
@@ -210,7 +231,7 @@ export function SecurityAndTeams() {
                   </p>
 
                   {/* Concrete Seat & Cost Blueprint Widget */}
-                  <div className="mt-5 space-y-2 rounded-2xl border border-primary-100 bg-primary-50/55 p-4 text-xs transition-colors duration-300 group-hover:border-primary-200 group-hover:bg-primary-50/85">
+                  <div className="mt-5 space-y-2 rounded-2xl border border-primary-100 bg-primary-50/55 p-4 text-[13px] transition-colors duration-300 group-hover:border-primary-200 group-hover:bg-primary-50/85">
                     {item.blueprint.map((row) => (
                       <div
                         key={row.label}
@@ -229,7 +250,7 @@ export function SecurityAndTeams() {
 
                 <Link
                   href={item.href}
-                  className="mt-6 inline-flex items-center gap-1.5 text-xs font-extrabold text-primary-1000 hover:underline"
+                  className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-extrabold text-primary-1000 hover:underline"
                 >
                   {item.cta}
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />

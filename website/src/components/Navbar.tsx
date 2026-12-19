@@ -5,71 +5,73 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ChevronDown,
-  Users,
-  Layers,
-  Clock,
-  Contact,
-  Globe,
-  Sparkles,
-  Activity,
-  ShieldCheck,
   ArrowRight,
   Menu,
   X,
-  Mail,
-  LayoutDashboard,
-  Briefcase,
 } from "lucide-react";
 import { BRAND } from "@/lib/brand";
+import {
+  LayersFillIcon,
+  UsersFillIcon,
+  ClockFillIcon,
+  ContactFillIcon,
+  GlobeFillIcon,
+  SparklesFillIcon,
+  ActivityFillIcon,
+  ShieldCheckFillIcon,
+  MailFillIcon,
+  DashboardFillIcon,
+  BriefcaseFillIcon,
+} from "@/components/icons/FillIcons";
 
 const FEATURE_MEGA_ITEMS = [
   {
     title: "Packages by Employee",
     description: "Mix $2, $5, and $15 seat plans in one workspace bill.",
     href: "/features#packages",
-    icon: Layers,
+    icon: LayersFillIcon,
   },
   {
     title: "Group Mail (orders@, sales@)",
     description: "Shared team addresses with personal logins & reply rules.",
     href: "/features#group-mail",
-    icon: Users,
+    icon: UsersFillIcon,
   },
   {
     title: "Outbox Scheduler & Reminders",
     description: "Schedule in local time, edit in Outbox & set follow-ups.",
     href: "/features#scheduler",
-    icon: Clock,
+    icon: ClockFillIcon,
   },
   {
     title: "Built-in Contact Manager",
     description: "Buyer notes, tags, duplicate merge, CSV & vCard sync.",
     href: "/features#contacts",
-    icon: Contact,
+    icon: ContactFillIcon,
   },
   {
     title: "Domains & Branded Sign-In",
     description: "Custom webmail.yourdomain.com with guided SPF/DKIM/DMARC.",
     href: "/features#domains",
-    icon: Globe,
+    icon: GlobeFillIcon,
   },
   {
     title: "AI Writing Assistant",
     description: "Opt-in thread summaries & drafts, always human-reviewed.",
     href: "/features#ai",
-    icon: Sparkles,
+    icon: SparklesFillIcon,
   },
   {
     title: "SMTP Delivery & Integrations",
     description: "18-second event traces, scoped API keys, webhooks & IPs.",
     href: "/features#delivery",
-    icon: Activity,
+    icon: ActivityFillIcon,
   },
   {
     title: "4-Hour Audited Governance",
     description: "Dual-gate read-only mailbox grants & linked-hash logs.",
     href: "/security",
-    icon: ShieldCheck,
+    icon: ShieldCheckFillIcon,
   },
 ];
 
@@ -124,7 +126,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 w-full">
       {/* Zoho-inspired Top Utility & Portal Strip */}
       <div className="hidden border-b border-primary-100 bg-primary-50/95 backdrop-blur-sm xl:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1.5 text-xs font-medium text-carbon-700">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1.5 text-[13px] font-medium text-carbon-700">
           <div className="flex items-center gap-2.5">
             <span className="inline-flex items-center rounded-full bg-primary-1000 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-white uppercase">
               Hosted Business Email
@@ -133,7 +135,7 @@ export function Navbar() {
               Custom domains · Mix seat plans from <strong className="font-semibold text-carbon-1000">$2/mo</strong> · Zero ad tracking or data selling
             </span>
           </div>
-          <div className="flex items-center gap-5 text-carbon-700">
+          <div className="flex items-center gap-4 text-carbon-700">
             <a
               href={`mailto:${BRAND.emails.info}`}
               className="transition-colors hover:text-primary-1000"
@@ -221,15 +223,15 @@ export function Navbar() {
               </button>
 
               {featuresOpen && (
-                <div className="absolute top-full left-0 w-[640px] pt-2">
-                  <div className="overflow-hidden rounded-2xl border border-carbon-100 bg-white p-5 shadow-[0_24px_60px_-12px_rgba(16,16,16,0.14)]">
+                <div className="absolute top-full left-0 w-[680px] pt-2">
+                  <div className="airsend-popover-enter overflow-hidden rounded-2xl border border-carbon-100 bg-white p-5 shadow-[0_24px_60px_-12px_rgba(16,16,16,0.14)]">
                     <div className="mb-3 flex items-center justify-between border-b border-carbon-100 pb-2.5">
-                      <span className="text-xs font-semibold tracking-wider text-carbon-500 uppercase">
+                      <span className="text-[13px] font-semibold tracking-wider text-carbon-500 uppercase">
                         AirSend Email &amp; Workspace Platform
                       </span>
                       <Link
                         href="/features"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-primary-1000 hover:text-primary-900"
+                        className="inline-flex items-center gap-1 text-[13px] font-semibold text-primary-1000 hover:text-primary-900"
                       >
                         Browse full feature catalogue
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -245,13 +247,13 @@ export function Navbar() {
                             className="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-primary-50"
                           >
                             <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-1000 transition-colors group-hover:bg-primary-1000 group-hover:text-white">
-                              <Icon className="h-4 w-4" />
+                              <Icon className="h-[18px] w-[18px]" />
                             </div>
                             <div>
                               <div className="text-sm font-semibold text-carbon-1000 group-hover:text-primary-1000">
                                 {item.title}
                               </div>
-                              <p className="mt-0.5 text-xs leading-relaxed text-carbon-600">
+                              <p className="mt-0.5 text-[13px] leading-relaxed text-carbon-600">
                                 {item.description}
                               </p>
                             </div>
@@ -301,51 +303,51 @@ export function Navbar() {
               </button>
 
               {signInOpen && (
-                <div className="absolute right-0 mt-2 w-72 rounded-2xl border border-carbon-100 bg-white p-2 shadow-[0_20px_50px_-12px_rgba(16,16,16,0.16)]">
+                <div className="airsend-popover-enter absolute right-0 mt-2 w-80 rounded-2xl border border-carbon-100 bg-white p-2 shadow-[0_20px_50px_-12px_rgba(16,16,16,0.16)]">
                   <a
                     href={BRAND.portals.webmail}
-                    className="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-primary-50"
+                    className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-primary-50"
                   >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-1000">
-                      <Mail className="h-4 w-4" />
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-1000 transition-colors group-hover:bg-primary-1000 group-hover:text-white">
+                      <MailFillIcon className="h-[18px] w-[18px]" />
                     </div>
                     <div>
-                      <div className="text-sm font-semibold text-carbon-1000">
+                      <div className="text-sm font-semibold text-carbon-1000 group-hover:text-primary-1000">
                         AirSend Webmail
                       </div>
-                      <div className="text-xs text-carbon-600">
+                      <div className="text-[13px] text-carbon-600">
                         Open your team inbox at mail.airsend.org
                       </div>
                     </div>
                   </a>
                   <a
                     href={BRAND.portals.workspaceLogin}
-                    className="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-primary-50"
+                    className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-primary-50"
                   >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-carbon-50 text-carbon-900">
-                      <LayoutDashboard className="h-4 w-4" />
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-1000 transition-colors group-hover:bg-primary-1000 group-hover:text-white">
+                      <DashboardFillIcon className="h-[18px] w-[18px]" />
                     </div>
                     <div>
-                      <div className="text-sm font-semibold text-carbon-1000">
+                      <div className="text-sm font-semibold text-carbon-1000 group-hover:text-primary-1000">
                         Workspace Admin
                       </div>
-                      <div className="text-xs text-carbon-600">
+                      <div className="text-[13px] text-carbon-600">
                         Domains, seats, roles, logs &amp; billing
                       </div>
                     </div>
                   </a>
                   <a
                     href={BRAND.portals.partnerLogin}
-                    className="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-primary-50"
+                    className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-primary-50"
                   >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-carbon-50 text-carbon-900">
-                      <Briefcase className="h-4 w-4" />
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-1000 transition-colors group-hover:bg-primary-1000 group-hover:text-white">
+                      <BriefcaseFillIcon className="h-[18px] w-[18px]" />
                     </div>
                     <div>
-                      <div className="text-sm font-semibold text-carbon-1000">
+                      <div className="text-sm font-semibold text-carbon-1000 group-hover:text-primary-1000">
                         Partner Console
                       </div>
-                      <div className="text-xs text-carbon-600">
+                      <div className="text-[13px] text-carbon-600">
                         Provision client workspaces &amp; payouts
                       </div>
                     </div>

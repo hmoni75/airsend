@@ -1,7 +1,12 @@
 import React from "react";
 import Link from "next/link";
-import { Mail, ShieldCheck, Globe, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { BRAND } from "@/lib/brand";
+import {
+  ShieldCheckFillIcon,
+  GlobeFillIcon,
+  MailFillIcon,
+} from "@/components/icons/FillIcons";
 
 const FOOTER_COLUMNS = [
   {
@@ -41,16 +46,19 @@ export function Footer() {
     <footer className="border-t border-carbon-100 bg-white text-carbon-900">
       {/* Top Zoho/Infomaniak-style Trust & Portal Bar */}
       <div className="border-b border-primary-100 bg-primary-50/70">
-        <div className="mx-auto grid max-w-7xl gap-4 px-6 py-6 md:grid-cols-3">
+        <div
+          data-stagger="85"
+          className="mx-auto grid max-w-7xl gap-4 px-6 py-6 md:grid-cols-3"
+        >
           <div className="flex items-start gap-3.5 rounded-2xl border border-primary-100 bg-white p-4">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-1000">
-              <ShieldCheck className="h-5 w-5" />
+              <ShieldCheckFillIcon className="h-5 w-5" />
             </div>
             <div>
               <div className="text-sm font-bold text-carbon-1000">
                 Zero Data Selling or Ad Profiling
               </div>
-              <p className="mt-0.5 text-xs leading-relaxed text-carbon-600">
+              <p className="mt-0.5 text-[13px] leading-relaxed text-carbon-600">
                 Attachments scanned &amp; encrypted before storage. Hash-chained audit history on every admin grant.
               </p>
             </div>
@@ -58,13 +66,13 @@ export function Footer() {
 
           <div className="flex items-start gap-3.5 rounded-2xl border border-primary-100 bg-white p-4">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-1000">
-              <Globe className="h-5 w-5" />
+              <GlobeFillIcon className="h-5 w-5" />
             </div>
             <div>
               <div className="text-sm font-bold text-carbon-1000">
                 100% Data Portability
               </div>
-              <p className="mt-0.5 text-xs leading-relaxed text-carbon-600">
+              <p className="mt-0.5 text-[13px] leading-relaxed text-carbon-600">
                 Standard IMAP/SMTP access plus full CSV &amp; vCard contact import and export whenever you need it.
               </p>
             </div>
@@ -72,13 +80,13 @@ export function Footer() {
 
           <div className="flex items-start gap-3.5 rounded-2xl border border-primary-100 bg-white p-4">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-1000">
-              <Mail className="h-5 w-5" />
+              <MailFillIcon className="h-5 w-5" />
             </div>
             <div>
               <div className="text-sm font-bold text-carbon-1000">
                 Direct Human &amp; Partner Support
               </div>
-              <p className="mt-0.5 text-xs leading-relaxed text-carbon-600">
+              <p className="mt-0.5 text-[13px] leading-relaxed text-carbon-600">
                 Open tickets straight from Webmail or Workspace, or reach us at{" "}
                 <a
                   href={`mailto:${BRAND.emails.support}`}
@@ -97,7 +105,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6 py-14">
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Brand & Official Contact Column */}
-          <div className="lg:col-span-5">
+          <div data-reveal="left" className="lg:col-span-5">
             <Link href="/" className="inline-block">
               <img
                 src="/brand/Logo_Dark.svg"
@@ -112,7 +120,7 @@ export function Footer() {
             {/* Direct Official Emails */}
             <div className="mt-5 space-y-2 text-sm">
               <div className="flex items-center gap-2 text-carbon-700">
-                <span className="w-16 text-xs font-semibold tracking-wider text-carbon-500 uppercase">
+                <span className="w-16 text-[13px] font-semibold tracking-wider text-carbon-500 uppercase">
                   General
                 </span>
                 <a
@@ -123,7 +131,7 @@ export function Footer() {
                 </a>
               </div>
               <div className="flex items-center gap-2 text-carbon-700">
-                <span className="w-16 text-xs font-semibold tracking-wider text-carbon-500 uppercase">
+                <span className="w-16 text-[13px] font-semibold tracking-wider text-carbon-500 uppercase">
                   Support
                 </span>
                 <a
@@ -142,7 +150,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="AirSend on LinkedIn"
-                className="inline-flex items-center gap-2 rounded-xl border border-carbon-200 bg-carbon-50 px-3.5 py-2 text-xs font-semibold text-carbon-800 transition-all hover:border-primary-300 hover:bg-primary-50 hover:text-primary-1000"
+                className="inline-flex items-center gap-2 rounded-xl border border-carbon-200 bg-carbon-50 px-3.5 py-2 text-[13px] font-semibold text-carbon-800 transition-all hover:border-primary-300 hover:bg-primary-50 hover:text-primary-1000"
               >
                 <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24">
                   <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
@@ -154,7 +162,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="AirSend on Facebook"
-                className="inline-flex items-center gap-2 rounded-xl border border-carbon-200 bg-carbon-50 px-3.5 py-2 text-xs font-semibold text-carbon-800 transition-all hover:border-primary-300 hover:bg-primary-50 hover:text-primary-1000"
+                className="inline-flex items-center gap-2 rounded-xl border border-carbon-200 bg-carbon-50 px-3.5 py-2 text-[13px] font-semibold text-carbon-800 transition-all hover:border-primary-300 hover:bg-primary-50 hover:text-primary-1000"
               >
                 <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24">
                   <path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z" />
@@ -165,10 +173,14 @@ export function Footer() {
           </div>
 
           {/* 3 Structured Sitemap Columns */}
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:col-span-7">
+          <div
+            data-stagger="85"
+            data-stagger-variant="up"
+            className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:col-span-7"
+          >
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.heading} className="flex flex-col">
-                <h3 className="text-xs font-bold tracking-wider text-carbon-1000 uppercase">
+                <h3 className="text-[13px] font-bold tracking-wider text-carbon-1000 uppercase">
                   {col.heading}
                 </h3>
                 <ul className="mt-4 space-y-2.5">
@@ -188,7 +200,7 @@ export function Footer() {
                   <div className="mt-6">
                     <Link
                       href="/download"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-primary-200 bg-primary-100/85 px-4 py-3 text-xs font-extrabold text-primary-1000 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-1000 hover:bg-primary-1000 hover:text-white hover:shadow-[0_10px_22px_-6px_rgba(0,97,255,0.45)] sm:w-auto"
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-primary-1000 px-3.5 py-3 text-[13px] font-bold whitespace-nowrap text-white shadow-[0_6px_18px_-4px_rgba(0,97,255,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-900 hover:shadow-[0_10px_24px_-4px_rgba(0,97,255,0.55)] sm:w-auto"
                     >
                       <svg
                         className="h-4 w-4 shrink-0"
@@ -213,7 +225,10 @@ export function Footer() {
         </div>
 
         {/* Portal Shortcuts Bar */}
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-carbon-100 bg-carbon-50/70 px-5 py-3.5 text-xs">
+        <div
+          data-reveal="up"
+          className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-carbon-100 bg-carbon-50/70 px-5 py-3.5 text-[13px]"
+        >
           <div className="flex flex-wrap items-center gap-2 text-carbon-600">
             <span className="font-bold text-carbon-900">Direct Sign-In Portals:</span>
             <a
@@ -245,7 +260,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright & Legal */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-carbon-100 pt-6 text-xs text-carbon-500 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-carbon-100 pt-6 text-[13px] text-carbon-500 sm:flex-row">
           <p>© {new Date().getFullYear()} AirSend ({BRAND.domain}). All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-5">
             <Link

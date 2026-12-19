@@ -152,23 +152,38 @@ export function PricingAndComparison() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-block rounded-full border border-primary-200 bg-white px-3.5 py-1 text-xs font-bold tracking-wider text-primary-1000 uppercase">
+            <span
+              data-reveal="up"
+              className="inline-block rounded-full border border-primary-200 bg-white px-3.5 py-1 text-[13px] font-bold tracking-wider text-primary-1000 uppercase"
+            >
               Honest Per-Employee Pricing
             </span>
-            <h2 className="mt-3 text-3xl leading-tight font-extrabold tracking-[-0.02em] text-carbon-1000 sm:text-4xl">
+            <h2
+              data-reveal="up"
+              data-delay="85"
+              className="mt-3 text-3xl leading-tight font-extrabold tracking-[-0.02em] text-carbon-1000 sm:text-4xl"
+            >
               Buy only the capacity each colleague needs.{" "}
               <span className="text-primary-1000">Mix plans freely.</span>
             </h2>
-            <p className="mt-3 text-base text-carbon-600">
+            <p
+              data-reveal="up"
+              data-delay="165"
+              className="mt-3 text-base text-carbon-600"
+            >
               One workspace, one billing interval, prorated mid-cycle additions, and free non-mailbox admin roles.
             </p>
 
             {/* Monthly / Yearly Toggle */}
-            <div className="mt-6 inline-flex items-center gap-1 rounded-2xl border border-primary-200 bg-white p-1.5 shadow-2xs">
+            <div
+              data-reveal="up"
+              data-delay="220"
+              className="mt-6 inline-flex items-center gap-1 rounded-2xl border border-primary-200 bg-white p-1.5 shadow-2xs"
+            >
               <button
                 type="button"
                 onClick={() => setYearly(false)}
-                className={`rounded-xl px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
+                className={`rounded-xl px-4 py-2 text-[13px] font-bold transition-all sm:text-sm ${
                   !yearly
                     ? "bg-primary-1000 text-white shadow-xs"
                     : "text-carbon-700 hover:text-carbon-1000"
@@ -179,7 +194,7 @@ export function PricingAndComparison() {
               <button
                 type="button"
                 onClick={() => setYearly(true)}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
+                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-[13px] font-bold transition-all sm:text-sm ${
                   yearly
                     ? "bg-primary-1000 text-white shadow-xs"
                     : "text-carbon-700 hover:text-carbon-1000"
@@ -200,7 +215,10 @@ export function PricingAndComparison() {
           </div>
 
           {/* 4-Card Pricing Row with Reference A Solid #0061FF Center Highlight & Lite Hover */}
-          <div className="mt-11 grid items-stretch gap-5 lg:grid-cols-4">
+          <div
+            data-stagger="85"
+            className="mt-11 grid items-stretch gap-5 lg:grid-cols-4"
+          >
             {PRICING_TIERS.map((tier) => {
               const isFeatured = Boolean(tier.featured);
               return (
@@ -230,7 +248,7 @@ export function PricingAndComparison() {
                     </div>
 
                     <p
-                      className={`mt-2 text-xs leading-relaxed ${
+                      className={`mt-2 text-[13px] leading-relaxed ${
                         isFeatured ? "text-primary-100" : "text-carbon-600"
                       }`}
                     >
@@ -248,7 +266,7 @@ export function PricingAndComparison() {
                                 : tier.monthlyPrice}
                             </span>
                             <span
-                              className={`text-xs font-semibold ${
+                              className={`text-[13px] font-semibold ${
                                 isFeatured ? "text-primary-100" : "text-carbon-500"
                               }`}
                             >
@@ -277,7 +295,7 @@ export function PricingAndComparison() {
                       )}
                     </div>
 
-                    <ul className="mt-5 space-y-2.5 text-xs">
+                    <ul className="mt-5 space-y-2.5 text-[13px]">
                       {tier.highlights.map((feat) => (
                         <li key={feat} className="flex items-start gap-2">
                           <Check
@@ -299,7 +317,7 @@ export function PricingAndComparison() {
 
                   <a
                     href={tier.ctaHref}
-                    className={`mt-7 inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-xs font-extrabold transition-all sm:text-sm ${
+                    className={`mt-7 inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-[13px] font-extrabold transition-all sm:text-sm ${
                       isFeatured
                         ? "bg-white text-primary-1000 shadow-md hover:bg-primary-50"
                         : "bg-primary-1000 text-white hover:bg-primary-900"
@@ -314,10 +332,13 @@ export function PricingAndComparison() {
           </div>
 
           {/* Interactive Mixed-Seat Workspace Budget Builder (Company Profile Page 7) */}
-          <div className="airsend-soft-shadow mt-12 rounded-3xl border border-primary-200 bg-white p-6 sm:p-9">
+          <div
+            data-reveal="showcase"
+            className="airsend-soft-shadow mt-12 rounded-3xl border border-primary-200 bg-white p-6 sm:p-9"
+          >
             <div className="flex flex-col justify-between gap-4 border-b border-carbon-100 pb-6 lg:flex-row lg:items-center">
               <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wider text-primary-1000 uppercase">
+                <div className="inline-flex items-center gap-1.5 text-[13px] font-extrabold tracking-wider text-primary-1000 uppercase">
                   <Calculator className="h-4 w-4" />
                   Interactive Mixed-Plan Budget Builder
                 </div>
@@ -337,7 +358,7 @@ export function PricingAndComparison() {
                       setGrowthSeats(preset.growth);
                       setBusinessSeats(preset.business);
                     }}
-                    className="rounded-xl border border-primary-200 bg-primary-50/70 px-3 py-1.5 text-xs font-bold text-primary-1000 transition-colors hover:bg-primary-1000 hover:text-white"
+                    className="rounded-xl border border-primary-200 bg-primary-50/70 px-3 py-1.5 text-[13px] font-bold text-primary-1000 transition-colors hover:bg-primary-1000 hover:text-white"
                   >
                     {preset.label}
                   </button>
@@ -404,7 +425,7 @@ export function PricingAndComparison() {
 
               {/* Calculated Quote Summary */}
               <div className="rounded-2xl border border-primary-200 bg-primary-50/80 p-5 lg:col-span-4">
-                <div className="flex items-center justify-between text-xs font-bold text-carbon-600">
+                <div className="flex items-center justify-between text-[13px] font-bold text-carbon-600">
                   <span>Estimated Total ({totalSeats} seats)</span>
                   <span className="text-primary-1000">
                     {yearly ? "Yearly (-16%)" : "Monthly"}
@@ -414,12 +435,12 @@ export function PricingAndComparison() {
                   <span className="text-3xl font-extrabold text-carbon-1000 sm:text-4xl">
                     ${monthlySubtotal.toFixed(yearly ? 2 : 0)}
                   </span>
-                  <span className="text-xs font-semibold text-carbon-600">
+                  <span className="text-[13px] font-semibold text-carbon-600">
                     / month
                   </span>
                 </div>
                 {yearly && (
-                  <div className="mt-1 text-xs font-medium text-carbon-600">
+                  <div className="mt-1 text-[13px] font-medium text-carbon-600">
                     Billed ${annualBilledTotal} annually on one invoice
                   </div>
                 )}
@@ -431,14 +452,14 @@ export function PricingAndComparison() {
                 <div className="mt-4 flex items-center gap-2">
                   <a
                     href={BRAND.portals.workspaceRegister}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary-1000 px-4 py-2.5 text-xs font-extrabold text-white hover:bg-primary-900"
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary-1000 px-4 py-2.5 text-[13px] font-extrabold text-white hover:bg-primary-900"
                   >
                     Start This Workspace
                     <ArrowRight className="h-3.5 w-3.5" />
                   </a>
                   <Link
                     href="/pricing"
-                    className="rounded-xl border border-primary-200 bg-white px-3 py-2.5 text-xs font-bold text-primary-1000 hover:bg-primary-50"
+                    className="rounded-xl border border-primary-200 bg-white px-3 py-2.5 text-[13px] font-bold text-primary-1000 hover:bg-primary-50"
                   >
                     Full Matrix
                   </Link>
@@ -453,7 +474,7 @@ export function PricingAndComparison() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <span className="inline-block rounded-full bg-primary-50 px-3.5 py-1 text-xs font-bold tracking-wider text-primary-1000 uppercase">
+            <span className="inline-block rounded-full bg-primary-50 px-3.5 py-1 text-[13px] font-bold tracking-wider text-primary-1000 uppercase">
               Zero-Downtime Switch
             </span>
             <h2 className="mt-3 text-3xl leading-tight font-extrabold tracking-[-0.02em] text-carbon-1000 sm:text-4xl">
@@ -463,7 +484,7 @@ export function PricingAndComparison() {
           </div>
           <Link
             href="/migration"
-            className="inline-flex items-center gap-2 self-start rounded-xl border border-primary-200 bg-primary-50 px-4 py-2.5 text-xs font-extrabold text-primary-1000 transition-colors hover:bg-primary-1000 hover:text-white"
+            className="inline-flex items-center gap-2 self-start rounded-xl border border-primary-200 bg-primary-50 px-4 py-2.5 text-[13px] font-extrabold text-primary-1000 transition-colors hover:bg-primary-1000 hover:text-white"
           >
             <ClipboardCheck className="h-4 w-4" />
             View 5-Check Team Pilot Guide
@@ -487,7 +508,7 @@ export function PricingAndComparison() {
               <h3 className="mt-5 text-base font-extrabold text-carbon-1000">
                 {st.title}
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-carbon-600">
+              <p className="mt-2 text-[13px] leading-relaxed text-carbon-600">
                 {st.detail}
               </p>
             </div>
@@ -498,26 +519,40 @@ export function PricingAndComparison() {
       {/* Section 10: Architectural 4-Column Platform Benchmark Matrix */}
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-block rounded-full bg-primary-50 px-3.5 py-1 text-xs font-bold tracking-wider text-primary-1000 uppercase">
+          <span
+            data-reveal="up"
+            className="inline-block rounded-full bg-primary-50 px-3.5 py-1 text-[13px] font-bold tracking-wider text-primary-1000 uppercase"
+          >
             Platform Benchmark
           </span>
-          <h2 className="mt-3 text-3xl leading-tight font-extrabold tracking-[-0.02em] text-carbon-1000 sm:text-4xl">
+          <h2
+            data-reveal="up"
+            data-delay="85"
+            className="mt-3 text-3xl leading-tight font-extrabold tracking-[-0.02em] text-carbon-1000 sm:text-4xl"
+          >
             Purpose-built for business email—{" "}
             <span className="text-primary-1000">
               not bloated suites or basic webhosts.
             </span>
           </h2>
-          <p className="mt-3 text-base text-carbon-600">
+          <p
+            data-reveal="up"
+            data-delay="165"
+            className="mt-3 text-base text-carbon-600"
+          >
             Compare how AirSend handles mixed seat budgets, shared customer addresses, and verifiable mailbox privacy against traditional options.
           </p>
         </div>
 
-        <div className="airsend-soft-shadow mt-10 overflow-hidden rounded-3xl border border-carbon-200/80 bg-white">
+        <div
+          data-reveal="showcase"
+          className="airsend-soft-shadow mt-10 overflow-hidden rounded-3xl border border-carbon-200/80 bg-white"
+        >
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-carbon-100">
-                  <th className="w-[28%] px-6 py-5 text-xs font-extrabold tracking-wider text-carbon-500 uppercase">
+                  <th className="w-[28%] px-6 py-5 text-[13px] font-extrabold tracking-wider text-carbon-500 uppercase">
                     Operational Requirement
                   </th>
                   <th className="w-[28%] border-x border-primary-100 bg-primary-50/80 px-6 py-5">
@@ -531,15 +566,15 @@ export function PricingAndComparison() {
                       </span>
                     </div>
                   </th>
-                  <th className="w-[22%] bg-carbon-50/50 px-6 py-5 text-xs font-extrabold text-carbon-700">
+                  <th className="w-[22%] bg-carbon-50/50 px-6 py-5 text-[13px] font-extrabold text-carbon-700">
                     Big-Tech Office Suites
                   </th>
-                  <th className="w-[22%] bg-carbon-50/50 px-6 py-5 text-xs font-extrabold text-carbon-700">
+                  <th className="w-[22%] bg-carbon-50/50 px-6 py-5 text-[13px] font-extrabold text-carbon-700">
                     Basic Shared Hosting
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-carbon-100 text-xs">
+              <tbody className="divide-y divide-carbon-100 text-[13px]">
                 {BENCHMARK_ROWS.map((row) => (
                   <tr
                     key={row.criterion}
@@ -582,7 +617,7 @@ export function PricingAndComparison() {
 
           {/* Bottom Pilot Evaluation Strip (Company Profile Page 12) */}
           <div className="flex flex-col items-start justify-between gap-4 border-t border-primary-100 bg-primary-50/60 px-6 py-4 sm:flex-row sm:items-center">
-            <div className="text-xs text-carbon-700">
+            <div className="text-[13px] text-carbon-700">
               <strong className="font-extrabold text-carbon-1000">
                 Judge it with your own team first:
               </strong>{" "}
@@ -590,7 +625,7 @@ export function PricingAndComparison() {
             </div>
             <Link
               href="/migration"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-primary-1000 px-4 py-2 text-xs font-extrabold text-white transition-colors hover:bg-primary-900"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-primary-1000 px-4 py-2 text-[13px] font-extrabold text-white transition-colors hover:bg-primary-900"
             >
               See the 5-Check Pilot
               <ArrowRight className="h-3.5 w-3.5" />
@@ -602,15 +637,25 @@ export function PricingAndComparison() {
       {/* Section 11A: Buyer Questions Accordion */}
       <section className="mx-auto max-w-4xl px-4 pb-16 sm:px-6 lg:pb-24">
         <div className="text-center">
-          <span className="inline-block rounded-full bg-primary-50 px-3.5 py-1 text-xs font-bold tracking-wider text-primary-1000 uppercase">
+          <span
+            data-reveal="up"
+            className="inline-block rounded-full bg-primary-50 px-3.5 py-1 text-[13px] font-bold tracking-wider text-primary-1000 uppercase"
+          >
             Practical Questions Before You Commit
           </span>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.02em] text-carbon-1000">
+          <h2
+            data-reveal="up"
+            data-delay="85"
+            className="mt-3 text-3xl font-extrabold tracking-[-0.02em] text-carbon-1000"
+          >
             Straight answers on seats, apps, and ownership
           </h2>
         </div>
 
-        <div className="mt-8 divide-y divide-carbon-100 rounded-3xl border border-carbon-200/80 bg-white px-6">
+        <div
+          data-reveal="card"
+          className="mt-8 divide-y divide-carbon-100 rounded-3xl border border-carbon-200/80 bg-white px-6"
+        >
           {HOME_FAQS.map((item, idx) => {
             const expanded = openFaq === idx;
             return (
@@ -629,7 +674,7 @@ export function PricingAndComparison() {
                   />
                 </button>
                 {expanded && (
-                  <p className="mt-3 text-sm leading-relaxed text-carbon-600">
+                  <p className="airsend-panel-enter mt-3 text-sm leading-relaxed text-carbon-600">
                     {item.a}
                   </p>
                 )}
@@ -641,7 +686,7 @@ export function PricingAndComparison() {
         <div className="mt-5 text-center">
           <Link
             href="/faq"
-            className="inline-flex items-center gap-1.5 text-xs font-extrabold text-primary-1000 hover:underline"
+            className="inline-flex items-center gap-1.5 text-[13px] font-extrabold text-primary-1000 hover:underline"
           >
             Read all buyer questions &amp; technical answers
             <ArrowRight className="h-3.5 w-3.5" />
@@ -651,10 +696,13 @@ export function PricingAndComparison() {
 
       {/* Section 11B: Reference A & B Vibrant Solid #0061FF Closing CTA Banner */}
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-        <div className="airsend-blue-card relative overflow-hidden rounded-[32px] px-6 py-12 text-white sm:px-12 lg:py-16">
+        <div
+          data-reveal="showcase"
+          className="airsend-blue-card relative overflow-hidden rounded-[32px] px-6 py-12 text-white sm:px-12 lg:py-16"
+        >
           <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold text-white">
+            <div data-reveal="left" data-delay="90" className="lg:col-span-7">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-[13px] font-bold text-white">
                 Start with a 1-Seat + 1-Group Team Pilot
               </span>
               <h2 className="mt-4 text-3xl leading-tight font-extrabold tracking-[-0.02em] sm:text-4xl">
@@ -682,7 +730,7 @@ export function PricingAndComparison() {
             </div>
 
             {/* Right Angled Device / Pilot Verification Card (Reference B Pattern) */}
-            <div className="lg:col-span-5">
+            <div data-reveal="right" data-delay="160" className="lg:col-span-5">
               <div className="rotate-1 rounded-2xl border border-white/20 bg-white p-5 text-carbon-1000 shadow-2xl">
                 <div className="flex items-center justify-between border-b border-carbon-100 pb-3">
                   <div className="flex items-center gap-2.5">
@@ -692,7 +740,7 @@ export function PricingAndComparison() {
                       className="h-9 w-9 rounded-xl"
                     />
                     <div>
-                      <div className="text-xs font-extrabold text-carbon-1000">
+                      <div className="text-[13px] font-extrabold text-carbon-1000">
                         5-Check Team Pilot Ready
                       </div>
                       <div className="text-[11px] text-carbon-500">
@@ -705,7 +753,7 @@ export function PricingAndComparison() {
                   </span>
                 </div>
 
-                <ul className="mt-3.5 space-y-2 text-xs font-semibold text-carbon-700">
+                <ul className="mt-3.5 space-y-2 text-[13px] font-semibold text-carbon-700">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-primary-1000" />
                     Reply from orders@ &amp; verify external From header

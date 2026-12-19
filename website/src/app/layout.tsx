@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 
 export const metadata: Metadata = {
   title: "AirSend — Business Email for Your Team | Hosted Custom Domain Email",
@@ -27,6 +28,7 @@ export default function RootLayout({
         />
       </head>
       <body className="flex min-h-screen flex-col bg-white text-carbon-1000 antialiased">
+        <MotionProvider />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

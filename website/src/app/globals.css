@@ -42,11 +42,16 @@
 
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
   --font-mono: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Monaco, Consolas, monospace;
+
+  /* Minimum UI scale token: 13px (replaces Tailwind's default 0.75rem / 12px text-xs) */
+  --text-xs: 13px;
+  --text-xs--line-height: calc(18 / 13);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 116px;
     background-color: #FFFFFF;
     color: #101010;
     -webkit-font-smoothing: antialiased;
@@ -63,6 +68,13 @@
   ::selection {
     background-color: #0061FF;
     color: #FFFFFF;
+  }
+
+  select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: none;
   }
 }
 
@@ -96,4 +108,177 @@
     0 2px 6px rgba(16, 16, 16, 0.05),
     0 24px 64px -12px rgba(0, 97, 255, 0.14),
     0 40px 90px -24px rgba(16, 16, 16, 0.14);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   AirSend Precision Motion & Scroll-Reveal System
+   Inspired by JoomShaper (staggered editorial rise), Growfund (soft-focus
+   de-blur + directional split + tab cross-fade), and Learn with Sumit
+   (hero cascade + ambient glow + 500ms media hover zoom).
+   ========================================================================== */
+
+:root {
+  --ease-airsend-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-airsend-focus: cubic-bezier(0.42, 0, 1, 1);
+  --ease-airsend-popover: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Pre-reveal resting states (active ONLY when JS marks html.motion-ready) */
+html.motion-ready [data-reveal]:not([data-revealed="true"]) {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+html.motion-ready [data-reveal="up"]:not([data-revealed="true"]) {
+  transform: translate3d(0, 18px, 0);
+}
+
+html.motion-ready [data-reveal="card"]:not([data-revealed="true"]) {
+  transform: translate3d(0, 20px, 0) scale(0.986);
+}
+
+html.motion-ready [data-reveal="left"]:not([data-revealed="true"]) {
+  transform: translate3d(-22px, 6px, 0);
+}
+
+html.motion-ready [data-reveal="right"]:not([data-revealed="true"]) {
+  transform: translate3d(22px, 6px, 0);
+}
+
+html.motion-ready [data-reveal="showcase"]:not([data-revealed="true"]) {
+  transform: translate3d(0, 24px, 0) scale(0.982);
+  filter: blur(4px);
+  will-change: transform, opacity, filter;
+}
+
+/* Active entrance glide */
+html.motion-ready [data-reveal][data-revealed="true"]:not([data-reveal-done="true"]) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+  transition:
+    transform 640ms var(--ease-airsend-out) var(--reveal-delay, 0ms),
+    opacity 520ms var(--ease-airsend-out) var(--reveal-delay, 0ms),
+    filter 480ms var(--ease-airsend-focus) var(--reveal-delay, 0ms);
+}
+
+html.motion-ready [data-reveal="showcase"][data-revealed="true"]:not([data-reveal-done="true"]) {
+  transition:
+    transform 740ms var(--ease-airsend-out) var(--reveal-delay, 0ms),
+    opacity 560ms var(--ease-airsend-out) var(--reveal-delay, 0ms),
+    filter 500ms var(--ease-airsend-focus) var(--reveal-delay, 0ms);
+}
+
+/* Settled state — zero persistent filter/transform overhead, instant 200ms hovers */
+html.motion-ready [data-reveal][data-reveal-done="true"] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Animated meter/progress bar fill once parent reveals */
+html.motion-ready [data-reveal]:not([data-revealed="true"]) .airsend-meter-fill {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+html.motion-ready [data-reveal][data-revealed="true"] .airsend-meter-fill {
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform 820ms var(--ease-airsend-out) calc(var(--reveal-delay, 0ms) + 180ms);
+}
+
+/* Interactive tab / role / stage / scenario panel cross-fade */
+@keyframes airsend-panel-swap {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.airsend-panel-enter {
+  animation: airsend-panel-swap 380ms var(--ease-airsend-out) both;
+}
+
+/* Navbar mega-dropdown & Sign-In popover entrance */
+@keyframes airsend-popover-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.airsend-popover-enter {
+  transform-origin: top center;
+  animation: airsend-popover-in 220ms var(--ease-airsend-popover) both;
+}
+
+/* Gentle floating Hero callout cards (post-reveal) & ambient background glow */
+@keyframes airsend-float-gentle {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+.airsend-float-card {
+  animation: airsend-float-gentle 6.4s ease-in-out infinite;
+}
+
+.airsend-float-card-delayed {
+  animation: airsend-float-gentle 7.2s ease-in-out -3.2s infinite;
+}
+
+@keyframes airsend-glow-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(-14px, 10px, 0) scale(1.06);
+    opacity: 0.72;
+  }
+}
+
+.airsend-glow-drift {
+  animation: airsend-glow-breathe 11s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal],
+  .airsend-panel-enter,
+  .airsend-popover-enter,
+  .airsend-float-card,
+  .airsend-float-card-delayed,
+  .airsend-glow-drift {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
 }

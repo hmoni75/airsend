@@ -7,10 +7,10 @@
 ## 2. 1-by-1 Page Roadmap
 - **Page 0 (Global Shell)**: Official `#0061FF` / `#101010` / `#F1F1F1` design tokens, `Logo_Dark.svg` sticky mega-header, and full enterprise footer (`info@airsend.org`, `support@airsend.org`, LinkedIn & Facebook) — **Completed**
 - **Page 1 (`/`)**: 11-section flagship Homepage — **Completed**
-- **Page 2 (`/features`)**: 7-chapter visual Features Suite — *Pending instruction*
-- **Page 3 (`/workspace`)**: Workspace & Admin Console tour — *Pending instruction*
-- **Page 4 (`/pricing`)**: Pricing & Mixed-Seat Budget Builder — *Pending instruction*
-- **Page 5 (`/security`)**: Security, Privacy & 4-Hour Audited Governance — *Pending instruction*
+- **Page 2 (`/features`)**: Visual Features Suite — **Completed**
+- **Page 3 (`/workspace`)**: Workspace & Admin Console tour — **Completed**
+- **Page 4 (`/pricing`)**: Pricing & Mixed-Seat Budget Builder — **Completed**
+- **Page 5 (`/security`)**: Security, Privacy & 4-Hour Audited Governance — **Completed**
 - **Page 6 (`/migration`)**: 4-Step Easy Migration & 5-Check Team Pilot — *Pending instruction*
 - **Page 7 (`/apps`)**: Webmail, Offline AirSend Desktop & IMAP/SMTP Apps — *Pending instruction*
 - **Page 8 (`/partners`)**: IT Partners, MSPs & Partner Console — *Pending instruction*
@@ -33,3 +33,9 @@
    - Copyable **SHA-256 checksums** & code-signing details for every uploaded installer file.
    - Highlights **AirSend Desktop's Encrypted Native Offline Database** (offline search, drafts, queued replies) and enrolled-device remote wipe.
    - Minimum OS requirements, release changelog, and quick links to **Webmail (`mail.airsend.org`)** & **IMAP/SMTP App Password setup**.
+
+## 4. Figma Master File Convention (Mandatory Rule)
+- **Single Master Figma File**: Always work inside `https://www.figma.com/design/vbWLsc6luS8AspfLlaKEag` (`fileKey: "vbWLsc6luS8AspfLlaKEag"`, Team: `UI Firm` / `team::1218156681805736169`). **Never** create separate new Figma files for subsequent website pages.
+- **Two-Page File Structure**:
+  1. **`Airsend Desktop`** — Contains all desktop website page frames arranged side-by-side (`Homepage — AirSend (Desktop)`, `Page 02 · Features Suite (Desktop)`, `Page 03 · Workspace & Admin Console (Desktop)`, etc.). Always place every new page design as a new top-level sibling frame beside the existing frames on `Airsend Desktop`.
+  2. **`Brand System & Components`** — Single source of truth for AirSend color/radius/spacing variables and reusable master components (`Logo / AirSend Dark`, `Logo / AirSend White`, `Button`, etc.) to reuse across all frames on `Airsend Desktop`.
