@@ -4,9 +4,7 @@
   /* Official AirSend Primary Scale — Electric Blue (#0061FF) */
   --color-primary-1000: #0061FF;
   --color-primary-900: #1A71FF;
-  --color-primary-800: #3381FF;
   --color-primary-700: #4D90FF;
-  --color-primary-600: #66A0FF;
   --color-primary-500: #80B0FF;
   --color-primary-400: #99C0FF;
   --color-primary-300: #B2D0FF;
@@ -29,15 +27,8 @@
 
   /* Official AirSend White / Dark-Neutral Scale (#F1F1F1 -> #1B1B1B) */
   --color-offwhite-1000: #F1F1F1;
-  --color-offwhite-900: #DADADA;
   --color-offwhite-800: #C4C4C4;
   --color-offwhite-700: #ADADAD;
-  --color-offwhite-600: #979797;
-  --color-offwhite-500: #808080;
-  --color-offwhite-400: #6A6A6A;
-  --color-offwhite-300: #545454;
-  --color-offwhite-200: #3D3D3D;
-  --color-offwhite-100: #272727;
   --color-offwhite-50: #1B1B1B;
 
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
@@ -52,8 +43,6 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 116px;
-    background-color: #FFFFFF;
-    color: #101010;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -68,13 +57,6 @@
   ::selection {
     background-color: #0061FF;
     color: #FFFFFF;
-  }
-
-  select {
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    background-image: none;
   }
 }
 

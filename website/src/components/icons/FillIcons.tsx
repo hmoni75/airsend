@@ -1,6 +1,6 @@
 import React from "react";
 
-export type FillIconProps = React.SVGProps<SVGSVGElement>;
+type FillIconProps = React.SVGProps<SVGSVGElement>;
 
 export function LayersFillIcon(props: FillIconProps) {
   return (

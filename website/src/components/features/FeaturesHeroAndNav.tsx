@@ -17,7 +17,7 @@ import {
   CheckCircleFillIcon,
 } from "@/components/icons/FillIcons";
 
-export const FEATURE_CHAPTERS = [
+const FEATURE_CHAPTERS = [
   {
     id: "packages",
     shortLabel: "Packages",

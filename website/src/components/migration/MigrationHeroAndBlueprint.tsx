@@ -6,14 +6,11 @@ import { ArrowRight, ArrowLeftRight, Check, RefreshCw } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import {
   CheckCircleFillIcon,
-  ClockFillIcon,
   ContactFillIcon,
-  DashboardFillIcon,
   FileCheckFillIcon,
   GlobeFillIcon,
   LayersFillIcon,
   LockFillIcon,
-  MailFillIcon,
   SendFillIcon,
   ShieldCheckFillIcon,
   UsersFillIcon,

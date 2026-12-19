@@ -17,7 +17,6 @@ import {
 } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import {
-  DOWNLOAD_ARTIFACTS,
   DownloadArtifact,
   getArtifactsByPlatform,
   PlatformId,

@@ -21,7 +21,7 @@ export const BRAND = {
   },
 } as const;
 
-export interface PricingTier {
+interface PricingTier {
   id: "starter" | "growth" | "business" | "enterprise";
   name: string;
   badge?: string;

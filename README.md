@@ -16,7 +16,13 @@ Official brand assets, design tokens, product positioning, and marketing creativ
 │   ├── BRAND_GUIDELINES.md   # Visual identity, logo rules, 33-stop color scales & messaging pillars
 │   ├── COMPANY_PROFILE.md    # Complete product, feature, billing, security & migration reference
 │   ├── tokens.json           # Machine-readable brand colors, gradients, contact links & asset paths
-│   └── assets/               # Official SVG/PNG logos, favicon, 1024px app icons & color swatch cards
+│   ├── assets/               # Official SVG/PNG logos, favicon, 1024px app icons & color swatch cards
+│   └── social/               # Official Facebook & LinkedIn covers, posters & 15s promotional videos
+├── docs/
+│   └── WEBSITE_MASTER_PLAN.md # 11-page website architecture & design direction
+├── website/                  # Production Next.js 15 + Tailwind CSS v4 marketing website (13 routes)
+│   ├── public/               # Official web logos, app icons, photography & /downloads/ binary folder
+│   └── src/                  # App Router pages, reusable components, motion system & brand manifest
 └── README.md
 ```
 

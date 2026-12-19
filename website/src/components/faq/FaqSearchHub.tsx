@@ -14,7 +14,6 @@ import {
   GlobeFillIcon,
   InboxFillIcon,
   LayersFillIcon,
-  LockFillIcon,
   MailFillIcon,
   ShieldCheckFillIcon,
   UsersFillIcon,

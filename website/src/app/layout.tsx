@@ -21,12 +21,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <script
-          src="https://mcp.figma.com/mcp/html-to-design/capture.js"
-          async
-        />
-      </head>
       <body className="flex min-h-screen flex-col bg-white text-carbon-1000 antialiased">
         <MotionProvider />
         <Navbar />

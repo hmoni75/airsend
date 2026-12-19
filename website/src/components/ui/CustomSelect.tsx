@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 
-export interface CustomSelectProps {
+interface CustomSelectProps {
   id?: string;
   value: string;
   options: string[];

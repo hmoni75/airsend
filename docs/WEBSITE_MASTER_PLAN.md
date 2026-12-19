@@ -11,12 +11,12 @@
 - **Page 3 (`/workspace`)**: Workspace & Admin Console tour — **Completed**
 - **Page 4 (`/pricing`)**: Pricing & Mixed-Seat Budget Builder — **Completed**
 - **Page 5 (`/security`)**: Security, Privacy & 4-Hour Audited Governance — **Completed**
-- **Page 6 (`/migration`)**: 4-Step Easy Migration & 5-Check Team Pilot — *Pending instruction*
-- **Page 7 (`/apps`)**: Webmail, Offline AirSend Desktop & IMAP/SMTP Apps — *Pending instruction*
-- **Page 8 (`/partners`)**: IT Partners, MSPs & Partner Console — *Pending instruction*
-- **Page 9 (`/contact`)**: Interactive Sales, Migration & Support Enquiry Page — *Pending instruction*
-- **Page 10 (`/faq`, `/privacy`, `/terms`)**: Searchable Buyer FAQ & Legal Pages — *Pending instruction*
-- **Page 11 (`/download`)**: Download AirSend App Hub (to be completed after all core pages are done) — *Planned*
+- **Page 6 (`/migration`)**: 4-Step Easy Migration & 5-Check Team Pilot — **Completed**
+- **Page 7 (`/apps`)**: Webmail, Offline AirSend Desktop & IMAP/SMTP Apps — **Completed**
+- **Page 8 (`/partners`)**: IT Partners, MSPs & Partner Console — **Completed**
+- **Page 9 (`/contact`)**: Interactive Sales, Migration & Support Enquiry Page — **Completed**
+- **Page 10 (`/faq`, `/privacy`, `/terms`)**: Searchable Buyer FAQ & Legal Pages — **Completed**
+- **Page 11 (`/download`)**: Download AirSend App Hub — **Completed**
 
 ## 3. Download Page Blueprint (`Page 11` — `/download`)
 1. **Smart OS-Detecting Hero + Official App Icons (`App Icon_01/02/03.png`)**:

@@ -14,13 +14,11 @@ import {
 } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import {
-  CheckCircleFillIcon,
   ClockFillIcon,
   ContactFillIcon,
   GlobeFillIcon,
   InboxFillIcon,
   LockFillIcon,
-  MailFillIcon,
   ShieldCheckFillIcon,
   SparklesFillIcon,
   UsersFillIcon,
