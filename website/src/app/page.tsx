@@ -1,18 +1,14 @@
 import React from "react";
-import { HeroShowcase } from "@/components/home/HeroShowcase";
-import { HeadachesAndMetrics } from "@/components/home/HeadachesAndMetrics";
-import { BentoPlatformGrid } from "@/components/home/BentoPlatformGrid";
-import { SecurityAndTeams } from "@/components/home/SecurityAndTeams";
-import { PricingAndComparison } from "@/components/home/PricingAndComparison";
+import { HomeHeroAndAdvantage } from "@/components/home/HomeHeroAndAdvantage";
+import { HomeWebmailAndWorkspace } from "@/components/home/HomeWebmailAndWorkspace";
+import { HomeDeliveryPricingCta } from "@/components/home/HomeDeliveryPricingCta";
 
 export default function HomePage() {
   return (
     <>
-      <HeroShowcase />
-      <HeadachesAndMetrics />
-      <BentoPlatformGrid />
-      <SecurityAndTeams />
-      <PricingAndComparison />
+      <HomeHeroAndAdvantage />
+      <HomeWebmailAndWorkspace />
+      <HomeDeliveryPricingCta />
     </>
   );
 }

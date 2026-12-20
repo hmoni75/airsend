@@ -25,12 +25,6 @@
   --color-carbon-100: #E7E7E7;
   --color-carbon-50: #F3F3F3;
 
-  /* Official AirSend White / Dark-Neutral Scale (#F1F1F1 -> #1B1B1B) */
-  --color-offwhite-1000: #F1F1F1;
-  --color-offwhite-800: #C4C4C4;
-  --color-offwhite-700: #ADADAD;
-  --color-offwhite-50: #1B1B1B;
-
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
   --font-mono: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Monaco, Consolas, monospace;
 
@@ -60,14 +54,7 @@
   }
 }
 
-/* Signature Zoho + Reference-inspired utility surfaces */
-.airsend-hero-wash {
-  background:
-    radial-gradient(65% 80% at 88% 18%, rgba(0, 97, 255, 0.14) 0%, rgba(77, 144, 255, 0.05) 48%, rgba(255, 255, 255, 0) 100%),
-    radial-gradient(50% 65% at 10% 85%, rgba(204, 223, 255, 0.55) 0%, rgba(242, 247, 255, 0) 100%),
-    linear-gradient(145deg, #FFFFFF 0%, #F2F7FF 56%, #E5EFFF 100%);
-}
-
+/* Signature AirSend utility surfaces */
 .airsend-blue-card {
   background: linear-gradient(155deg, #1A71FF 0%, #0061FF 62%, #0050D6 100%);
 }
