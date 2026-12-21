@@ -4,16 +4,16 @@ import { PartnersAdvantagesAndApply } from "@/components/partners/PartnersAdvant
 
 export const metadata: Metadata = {
   title:
-    "IT Partners, MSPs & Web Agencies — Partner Console & Payouts | AirSend",
+    "AirSend Partner Program — MSPs, IT Consultants & Agencies | AirSend",
   description:
-    "Provision isolated client workspaces, mix $2, $5, and $15 mailbox plans per employee, and manage consolidated billing or referral payouts from the AirSend Partner Console while each client retains ownership.",
+    "Provision client-owned business email Workspaces, mix $2, $5, and $15 mailbox plans per employee, and manage partner operations from the centralized AirSend Partner Console.",
 };
 
 export default function PartnersPage() {
   return (
-    <>
+    <div className="bg-white">
       <PartnersHeroAndModels />
       <PartnersAdvantagesAndApply />
-    </>
+    </div>
   );
 }

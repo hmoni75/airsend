@@ -13,7 +13,6 @@ import {
   LockFillIcon,
   ShieldCheckFillIcon,
   SparklesFillIcon,
-  UsersFillIcon,
 } from "@/components/icons/FillIcons";
 
 type ClientFilterId = "all" | "partner_billed" | "direct_referral";
@@ -361,7 +360,7 @@ export function PartnersHeroAndModels() {
         </div>
       </section>
 
-      {/* SECTION 2 (#models): Direct vs. Approved Partner vs. Agency Operating Models */}
+      {/* SECTION 2 (#models): Three Partner Operating Models + Ownership Comparison Strip */}
       <section
         id="models"
         className="scroll-mt-28 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24"
@@ -369,161 +368,145 @@ export function PartnersHeroAndModels() {
         <div className="mx-auto max-w-3xl text-center">
           <span
             data-reveal="up"
-            className="inline-flex items-center gap-1.5 rounded-full bg-primary-50 px-3.5 py-1 text-[13px] font-bold tracking-wider text-primary-1000 uppercase"
+            className="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-primary-50/75 px-3.5 py-1 text-[13px] font-extrabold tracking-wider text-primary-1000 uppercase"
           >
             <LayersFillIcon className="h-3.5 w-3.5 shrink-0" />
             Three Transparent Operating Models
           </span>
           <h2
             data-reveal="up"
-            data-delay="85"
-            className="mt-3 text-3xl leading-tight font-extrabold tracking-[-0.02em] text-carbon-1000 sm:text-4xl"
+            data-delay="80"
+            className="mt-1.5 text-3xl leading-[1.15] font-extrabold tracking-[-0.025em] text-carbon-1000 sm:text-[40px]"
           >
-            Flexible billing for MSPs and agencies.{" "}
+            One partner console.{" "}
             <span className="text-primary-1000">
-              Guaranteed ownership for clients.
+              Three ways to serve your clients.
             </span>
           </h2>
           <p
             data-reveal="up"
-            data-delay="165"
+            data-delay="130"
             className="mt-3 text-base leading-relaxed text-carbon-700"
           >
-            Whether an organisation buys directly, works through a managed IT
-            provider, or hires a web agency for initial setup, AirSend keeps
-            workspace ownership and audit boundaries crystal clear.
+            Choose an operating model that fits your organization, service
+            responsibilities, and relationship with your clients.
           </p>
         </div>
 
-        {/* 3 Equal-Height Operating Model Cards */}
+        {/* 3 Horizontally Arranged Operating-Model Panels */}
         <div
-          data-stagger="90"
-          className="mt-10 grid items-stretch gap-6 lg:grid-cols-3"
+          data-stagger="85"
+          className="mx-auto mt-10 grid max-w-6xl items-stretch gap-5 lg:grid-cols-3"
         >
           {[
             {
-              tag: "Model 01 · Self-Managed",
+              num: "Model 01",
               title: "Direct Organisation Service",
               icon: DashboardFillIcon,
-              featured: false,
+              highlighted: false,
               summary:
-                "For companies with an internal IT lead or operations manager running domains and billing in-house.",
-              points: [
-                "Organisation registers & bills directly in Workspace",
-                "Internal Workspace Owner holds sole approval authority",
-                "Assign $0 non-mailbox roles to external DNS or accounting helpers",
-                "Full direct ticket support inside Workspace & Webmail",
+                "For organizations managing their own email infrastructure and Workspace directly.",
+              capabilities: [
+                "Manage your organization's own Workspace",
+                "Configure company domains, DNS, and mailboxes",
+                "Control employee plans and role permissions",
+                "Maintain direct ownership and billing in-house",
               ],
-              footer: "Direct Workspace Billing",
+              responsibilityTag: "Self-Managed · Direct Workspace Owner",
             },
             {
-              tag: "Model 02 · Managed MSP / Reseller",
-              title: "Approved Partner Provisioned",
+              num: "Model 02",
+              badge: "Core Partner Model",
+              title: "Approved Partner Provisioning",
               icon: BriefcaseFillIcon,
-              featured: true,
+              highlighted: true,
               summary:
-                "For MSPs and IT providers managing ongoing domain health, seat changes, and consolidated client billing.",
-              points: [
-                "Partner provisions client workspace via Partner Console",
-                "Partner invites client Owner — client retains workspace ownership",
-                "Partner handles seat quantities & billing where applicable",
-                "First-line partner support backed by dual-gate audited access",
+                "For approved MSPs and IT partners provisioning email for independent client organizations.",
+              capabilities: [
+                "Provision isolated, client-owned Workspaces",
+                "Manage multiple client organizations in Partner Console",
+                "Coordinate DNS setup and seat-level provisioning",
+                "Preserve strict client ownership & dual-gate boundaries",
               ],
-              footer: "Partner Console + Consolidated Seats",
+              responsibilityTag: "Partner Console · Client Owns Workspace",
             },
             {
-              tag: "Model 03 · Web Studio / Consultant",
-              title: "Agency Setup & Referral Payouts",
+              num: "Model 03",
+              title: "Agency & Referral",
               icon: GlobeFillIcon,
-              featured: false,
+              highlighted: false,
               summary:
-                "For digital agencies and migration consultants setting up branded business mail alongside client websites.",
-              points: [
-                "Configure client SPF/DKIM/DMARC, Group Mail & Branded CNAME",
-                "Hand direct seat billing cleanly to the client's Workspace Owner",
-                "Track active referred client seats in Partner Console",
-                "Download transparent commission & payout statements",
+                "For digital agencies and consultants introducing clients and assisting initial setup.",
+              capabilities: [
+                "Refer prospective business email customers",
+                "Support initial domain & branded Webmail onboarding",
+                "Hand direct subscription billing to the client Owner",
+                "Track active referrals & commission statements",
               ],
-              footer: "Client-Billed + Partner Commission",
+              responsibilityTag: "Client-Billed · Referral Statements",
             },
           ].map((model) => {
             const Icon = model.icon;
             return (
               <div
                 key={model.title}
-                className={`group flex flex-col justify-between rounded-3xl p-6 transition-all duration-300 sm:p-7 ${
-                  model.featured
-                    ? "airsend-blue-card text-white shadow-[0_24px_60px_-14px_rgba(0,97,255,0.45)] hover:-translate-y-1.5"
-                    : "airsend-soft-shadow border border-carbon-100 bg-white text-carbon-1000 hover:-translate-y-1 hover:border-primary-200"
+                className={`group relative flex flex-col justify-between rounded-[28px] p-6 transition-all duration-250 hover:-translate-y-0.5 ${
+                  model.highlighted
+                    ? "border-2 border-primary-1000 bg-[linear-gradient(180deg,#F3F8FF_0%,#FFFFFF_45%)] shadow-[0_22px_52px_-14px_rgba(0,97,255,0.26)]"
+                    : "border border-[#E7E7E7] bg-white shadow-[0_12px_30px_-16px_rgba(16,16,16,0.08)] hover:border-primary-300"
                 }`}
               >
+                {model.highlighted && model.badge && (
+                  <span className="absolute -top-3.5 left-6 inline-flex items-center gap-1 rounded-full bg-primary-1000 px-3 py-1 text-[11px] font-extrabold text-white shadow-xs">
+                    <SparklesFillIcon className="h-3 w-3 shrink-0" />
+                    {model.badge}
+                  </span>
+                )}
+
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <div
-                      className={`flex h-10 w-10 items-center justify-center rounded-xl ${
-                        model.featured
-                          ? "bg-white text-primary-1000"
+                    <span
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors ${
+                        model.highlighted
+                          ? "bg-primary-1000 text-white"
                           : "bg-primary-50 text-primary-1000 group-hover:bg-primary-1000 group-hover:text-white"
                       }`}
                     >
                       <Icon className="h-5 w-5" />
-                    </div>
-                    <span
-                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-extrabold ${
-                        model.featured
-                          ? "bg-white/18 text-white"
-                          : "bg-primary-50 text-primary-1000"
-                      }`}
-                    >
-                      {model.featured && (
-                        <SparklesFillIcon className="h-3 w-3 shrink-0" />
-                      )}
-                      {model.tag}
+                    </span>
+                    <span className="rounded-full bg-[#F4F8FF] px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-primary-1000">
+                      {model.num}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 text-xl font-extrabold">{model.title}</h3>
-                  <p
-                    className={`mt-2 text-[13px] leading-relaxed ${
-                      model.featured ? "text-primary-100" : "text-carbon-600"
-                    }`}
-                  >
+                  <h3 className="mt-4 text-xl font-extrabold text-carbon-1000">
+                    {model.title}
+                  </h3>
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-carbon-600">
                     {model.summary}
                   </p>
 
-                  <ul className="mt-5 space-y-2.5 text-[13px]">
-                    {model.points.map((pt) => (
-                      <li key={pt} className="flex items-start gap-2">
-                        <Check
-                          className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
-                            model.featured
-                              ? "text-emerald-300"
-                              : "text-primary-1000"
-                          }`}
-                        />
-                        <span
-                          className={
-                            model.featured ? "text-white/95" : "text-carbon-700"
-                          }
-                        >
-                          {pt}
-                        </span>
+                  <ul className="mt-4 space-y-2 border-t border-carbon-100 pt-4 text-[13px] text-carbon-800">
+                    {model.capabilities.map((cap) => (
+                      <li key={cap} className="flex items-start gap-2">
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary-1000" />
+                        <span className="font-medium">{cap}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
                 <div
-                  className={`mt-6 flex items-center justify-between border-t pt-4 text-[13px] font-extrabold ${
-                    model.featured
-                      ? "border-white/15 text-white"
-                      : "border-carbon-100 text-primary-1000"
+                  className={`mt-5 flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[13px] font-extrabold ${
+                    model.highlighted
+                      ? "bg-primary-1000 text-white"
+                      : "border border-[#E7E7E7] bg-[#FAFBFD] text-carbon-900"
                   }`}
                 >
-                  <span>{model.footer}</span>
+                  <span>{model.responsibilityTag}</span>
                   <CheckCircleFillIcon
-                    className={`h-4 w-4 ${
-                      model.featured ? "text-emerald-300" : "text-emerald-600"
+                    className={`h-4 w-4 shrink-0 ${
+                      model.highlighted ? "text-emerald-300" : "text-emerald-600"
                     }`}
                   />
                 </div>
@@ -532,38 +515,83 @@ export function PartnersHeroAndModels() {
           })}
         </div>
 
-        {/* Governance & Ownership Clarity Strip */}
+        {/* Compact 5-Question Ownership & Responsibility Comparison Strip */}
         <div
           data-reveal="showcase"
-          className="airsend-soft-shadow mt-8 overflow-hidden rounded-3xl border border-primary-100 bg-primary-50/50 p-6 sm:p-7"
+          className="mx-auto mt-7 max-w-6xl overflow-hidden rounded-[26px] border border-primary-100 bg-[#FAFBFD]"
         >
-          <div className="grid gap-6 md:grid-cols-4">
+          {/* Desktop Comparison Header */}
+          <div className="hidden grid-cols-12 border-b border-primary-100 bg-[#F2F7FF] px-5 py-3 text-[11px] font-extrabold tracking-wider text-primary-1000 uppercase md:grid">
+            <div className="col-span-3">Responsibility &amp; Governance</div>
+            <div className="col-span-3">01 · Direct Organisation</div>
+            <div className="col-span-3 text-primary-1000">
+              02 · Approved Partner
+            </div>
+            <div className="col-span-3">03 · Agency &amp; Referral</div>
+          </div>
+
+          <div className="divide-y divide-carbon-100 bg-white">
             {[
               {
-                q: "Who owns the workspace?",
-                a: "Always the client organisation. Even when partner-provisioned, each client has an isolated workspace and invited Workspace Owner.",
+                question: "Who owns the Workspace?",
+                direct: "Your organization",
+                partner: "Client organization (isolated)",
+                agency: "Client organization (isolated)",
               },
               {
-                q: "Can techs troubleshoot bounces?",
-                a: "Yes—via 18-second SMTP 250 delivery timelines in Workspace Delivery without opening private employee mailboxes.",
+                question: "Who manages provisioning?",
+                direct: "Internal Workspace Admin",
+                partner: "Approved Partner via Partner Console",
+                agency: "Agency onboarding → Client Admin",
               },
               {
-                q: "What if inbox view is needed?",
-                a: "Dual-Gate rule: an authorised AirSend reviewer approves first, then the client's Workspace Owner decides (read-only, ≤ 4 hours).",
+                question: "Who controls mailbox access?",
+                direct: "Workspace Owner (≤ 4h grant)",
+                partner: "Dual-Gate: AirSend + Client Owner",
+                agency: "Client Workspace Owner",
               },
               {
-                q: "Is the client ever locked in?",
-                a: "Never. Clients retain standard IMAP TLS folder access, CSV/vCard contact export, and clean billing handover options.",
+                question: "How is billing handled?",
+                direct: "Direct Workspace subscription",
+                partner: "Consolidated Partner seat billing",
+                agency: "Client direct + commission statement",
               },
-            ].map((item) => (
-              <div key={item.q} className="space-y-1.5">
-                <div className="flex items-center gap-1.5 text-[13px] font-extrabold text-primary-1000">
-                  <UsersFillIcon className="h-3.5 w-3.5 shrink-0" />
-                  {item.q}
+              {
+                question: "What partner relationship applies?",
+                direct: "Direct business customer",
+                partner: "Approved MSP / IT Reseller",
+                agency: "Referral / Agency Partner",
+              },
+            ].map((row) => (
+              <div
+                key={row.question}
+                className="grid gap-2 px-5 py-3.5 text-[13px] md:grid-cols-12 md:items-center md:gap-3"
+              >
+                <div className="font-extrabold text-carbon-1000 md:col-span-3">
+                  {row.question}
                 </div>
-                <p className="text-[13px] leading-relaxed text-carbon-700">
-                  {item.a}
-                </p>
+
+                {/* Mobile Labels + Desktop Cells */}
+                <div className="flex items-center justify-between gap-2 text-carbon-700 md:col-span-3 md:block">
+                  <span className="font-mono text-[10px] font-bold text-carbon-400 uppercase md:hidden">
+                    Direct:
+                  </span>
+                  <span>{row.direct}</span>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 rounded-lg bg-primary-50/55 px-2.5 py-1 font-bold text-primary-1000 md:col-span-3 md:block">
+                  <span className="font-mono text-[10px] font-extrabold text-primary-1000 uppercase md:hidden">
+                    Partner:
+                  </span>
+                  <span>{row.partner}</span>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 text-carbon-700 md:col-span-3 md:block">
+                  <span className="font-mono text-[10px] font-bold text-carbon-400 uppercase md:hidden">
+                    Agency:
+                  </span>
+                  <span>{row.agency}</span>
+                </div>
               </div>
             ))}
           </div>

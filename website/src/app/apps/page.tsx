@@ -4,16 +4,16 @@ import { AppsWebmailAndImap } from "@/components/apps/AppsWebmailAndImap";
 
 export const metadata: Metadata = {
   title:
-    "Webmail, AirSend Desktop (Offline DB) & Native IMAP/SMTP Apps | AirSend",
+    "AirSend Apps — Branded Webmail, Offline Desktop & Mobile Mail | AirSend",
   description:
-    "Work from custom-branded AirSend Webmail, offline-capable AirSend Desktop with encrypted local storage and remote wipe, or Outlook, Apple Mail, Thunderbird, iOS, and Android.",
+    "Access your team's business inbox from custom-branded AirSend Webmail, offline-capable AirSend Desktop, or Outlook, Apple Mail, Thunderbird, iOS, and Android.",
 };
 
 export default function AppsPage() {
   return (
-    <>
+    <div className="bg-white">
       <AppsHeroAndDesktop />
       <AppsWebmailAndImap />
-    </>
+    </div>
   );
 }
