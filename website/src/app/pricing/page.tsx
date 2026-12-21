@@ -1,19 +1,21 @@
 import React from "react";
 import type { Metadata } from "next";
-import { PricingHeroAndCalculator } from "@/components/pricing/PricingHeroAndCalculator";
-import { PricingAllowancesMatrixAndFaq } from "@/components/pricing/PricingAllowancesMatrixAndFaq";
+import { PricingHeroAndTeamCalculator } from "@/components/pricing/PricingHeroAndTeamCalculator";
+import { PricingScopeAndComparison } from "@/components/pricing/PricingScopeAndComparison";
+import { PricingLifecycleFaqAndCta } from "@/components/pricing/PricingLifecycleFaqAndCta";
 
 export const metadata: Metadata = {
-  title: "Pricing & Mixed-Seat Calculator — Plans from $2/Seat | AirSend",
+  title: "Pricing — Flexible Per-Employee Business Email Plans | AirSend",
   description:
-    "Honest per-employee business email pricing. Mix $2 Starter, $5 Growth, and $15 Business mailbox plans in one AirSend workspace on a single billing cycle—with free non-mailbox admin roles and $0 ex-employee mail preservation.",
+    "Simple, flexible hosted business email pricing from $2/employee/mo. Mix Starter (5 GB), Growth (15 GB), and Business (50 GB) mailbox plans in one AirSend workspace.",
 };
 
 export default function PricingPage() {
   return (
     <div className="bg-white">
-      <PricingHeroAndCalculator />
-      <PricingAllowancesMatrixAndFaq />
+      <PricingHeroAndTeamCalculator />
+      <PricingScopeAndComparison />
+      <PricingLifecycleFaqAndCta />
     </div>
   );
 }

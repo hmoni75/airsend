@@ -116,7 +116,7 @@ export const PRICING_TIERS: PricingTier[] = [
     monthlyPrice: null,
     yearlyPrice: null,
     yearlyMonthlyEquivalent: null,
-    summary: "For larger organisations needing custom seat pools, SLAs & guided cutover.",
+    summary: "For larger teams needing custom seat pools, SLAs & guided cutover.",
     storage: "Custom storage quotas",
     sendingLimit: "Custom sending throughput",
     monthlyRecipients: "Custom recipient pool",

@@ -1,19 +1,21 @@
 import React from "react";
 import type { Metadata } from "next";
-import { WorkspaceHeroAndConsole } from "@/components/workspace/WorkspaceHeroAndConsole";
-import { WorkspaceArchitectureAndDelivery } from "@/components/workspace/WorkspaceArchitectureAndDelivery";
+import { WorkspaceHeroAndManagement } from "@/components/workspace/WorkspaceHeroAndManagement";
+import { WorkspaceArchitectureSection } from "@/components/workspace/WorkspaceArchitectureSection";
+import { WorkspaceGovernanceAndDomains } from "@/components/workspace/WorkspaceGovernanceAndDomains";
 
 export const metadata: Metadata = {
-  title: "Workspace Admin Console — Role-Scoped Email Administration | AirSend",
+  title: "Workspace Admin — Centralized Business Email Operations | AirSend",
   description:
-    "Run domains, per-employee seats, Group Mail permissions, 18-second SMTP 250 delivery timelines, and 4-hour audited mailbox grants from one calm role-scoped AirSend Workspace console.",
+    "Manage domains, employees, per-employee mailbox plans, role-scoped permissions, SMTP delivery diagnostics, and audited mailbox access from one centralized AirSend Workspace.",
 };
 
 export default function WorkspacePage() {
   return (
     <div className="bg-white">
-      <WorkspaceHeroAndConsole />
-      <WorkspaceArchitectureAndDelivery />
+      <WorkspaceHeroAndManagement />
+      <WorkspaceArchitectureSection />
+      <WorkspaceGovernanceAndDomains />
     </div>
   );
 }

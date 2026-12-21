@@ -3,17 +3,16 @@ import { MigrationHeroAndBlueprint } from "@/components/migration/MigrationHeroA
 import { MigrationPilotAndPortability } from "@/components/migration/MigrationPilotAndPortability";
 
 export const metadata: Metadata = {
-  title:
-    "Easy Migration & 5-Check Team Pilot — Zero-Downtime Switch | AirSend",
+  title: "Business Email Migration & 5-Check Team Pilot | AirSend",
   description:
-    "Move existing business email addresses from Google Workspace, Microsoft 365, cPanel, or IMAP in four calm steps—plus a 30-minute 5-Check Team Pilot before switching MX records.",
+    "Move existing business email addresses from Google Workspace, Microsoft 365, cPanel, or IMAP in four calm steps—validated first with AirSend's 5-Check Team Pilot.",
 };
 
 export default function MigrationPage() {
   return (
-    <>
+    <div className="bg-white">
       <MigrationHeroAndBlueprint />
       <MigrationPilotAndPortability />
-    </>
+    </div>
   );
 }
