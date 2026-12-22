@@ -15,12 +15,10 @@ import {
   CheckCircleFillIcon,
   ClockFillIcon,
   FileCheckFillIcon,
-  GlobeFillIcon,
   LayersFillIcon,
   LockFillIcon,
   MailFillIcon,
   SendFillIcon,
-  ShieldCheckFillIcon,
   UsersFillIcon,
 } from "@/components/icons/FillIcons";
 import { ContactQuickHelpAndCta } from "./ContactQuickHelpAndCta";
@@ -30,12 +28,12 @@ export type EnquiryTopicId = "sales" | "migration" | "support" | "privacy";
 interface DepartmentCardSpec {
   id: EnquiryTopicId;
   num: string;
-  badge: string;
   title: string;
+  contactName: string;
+  contactRole: string;
+  avatarSrc?: string;
   email: string;
-  description: string;
   sla: string;
-  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
   formTabLabel: string;
 }
 
@@ -43,49 +41,45 @@ const DEPARTMENTS: DepartmentCardSpec[] = [
   {
     id: "sales",
     num: "01",
-    badge: "Commercial & Plans",
     title: "Sales & Mixed-Seat Quotes",
+    contactName: "H Moni",
+    contactRole: "Sales & Marketing Executive",
+    avatarSrc: "/images/avatars/avatar-sales.jpg",
     email: BRAND.emails.sales,
-    description:
-      "Custom mixed $2 / $5 / $15 mailbox quotes, multi-domain sizing, and Enterprise agreements.",
     sla: "1 business day reply",
-    icon: LayersFillIcon,
     formTabLabel: "Mixed-Seat Quote",
   },
   {
     id: "migration",
     num: "02",
-    badge: "General & Onboarding",
     title: "General & Guided Migration",
+    contactName: "R Karim",
+    contactRole: "Migration & Onboarding Lead",
+    avatarSrc: "/images/avatars/avatar-migration.jpg",
     email: BRAND.emails.info,
-    description:
-      "Zero-downtime cutover planning from Google Workspace, Microsoft 365, cPanel, or IMAP hosts.",
     sla: "Cutover & pilot guidance",
-    icon: GlobeFillIcon,
     formTabLabel: "Guided Migration",
   },
   {
     id: "support",
     num: "03",
-    badge: "Customer Care",
     title: "Technical & Console Support",
+    contactName: "S Ahmed",
+    contactRole: "Technical Support Engineer",
+    avatarSrc: "/images/avatars/avatar-support.jpg",
     email: BRAND.emails.support,
-    description:
-      "Help with SPF/DKIM/DMARC records, Group Mail rosters, Desktop sync, or delivery traces.",
     sla: "Faster via in-app ticket",
-    icon: MailFillIcon,
     formTabLabel: "Technical Support",
   },
   {
     id: "privacy",
     num: "04",
-    badge: "Trust & Compliance",
     title: "Privacy & Data Governance",
+    contactName: "N Islam",
+    contactRole: "Privacy & Governance Officer",
+    avatarSrc: "/images/avatars/avatar-privacy.jpg",
     email: BRAND.emails.privacy,
-    description:
-      "Questions on 4-hour audited mailbox grants, data handling, retention, and exit portability.",
     sla: "Direct governance desk",
-    icon: ShieldCheckFillIcon,
     formTabLabel: "Privacy & Security",
   },
 ];
@@ -392,7 +386,6 @@ export function ContactHubAndForm() {
             className="mt-8 grid items-stretch gap-3.5 sm:grid-cols-2 lg:grid-cols-4"
           >
             {DEPARTMENTS.map((dept) => {
-              const Icon = dept.icon;
               const isActive = topic === dept.id;
               const isCopied = copiedEmail === dept.email;
               return (
@@ -408,54 +401,49 @@ export function ContactHubAndForm() {
                       handleSelectTopic(dept.id);
                     }
                   }}
-                  className={`flex min-w-0 cursor-pointer flex-col justify-between rounded-[24px] border p-4 text-left transition-all duration-200 focus:outline-none ${
+                  className={`flex min-w-0 cursor-pointer flex-col justify-between rounded-[24px] border p-4.5 text-left transition-all duration-200 focus:outline-none sm:p-5 ${
                     isActive
-                      ? "border-primary-1000 bg-[linear-gradient(180deg,#F1F6FF_0%,#FFFFFF_100%)] ring-3 ring-primary-100 shadow-[0_18px_38px_-14px_rgba(0,97,255,0.26)]"
+                      ? "border-primary-1000 bg-[linear-gradient(180deg,#F1F6FF_0%,#F8FBFF_100%)] ring-3 ring-primary-100 shadow-[0_18px_38px_-14px_rgba(0,97,255,0.22)]"
                       : "border-[#E7E7E7] bg-white shadow-2xs hover:-translate-y-0.5 hover:border-primary-300"
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                            isActive
-                              ? "bg-primary-1000 text-white shadow-xs"
-                              : "bg-primary-50 text-primary-1000"
-                          }`}
-                        >
-                          <Icon className="h-4.5 w-4.5" />
-                        </span>
-                        <span className="font-mono text-[11px] font-extrabold text-primary-1000">
-                          {dept.num}
-                        </span>
-                      </div>
-
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${
-                          isActive
-                            ? "bg-primary-1000 text-white"
-                            : "bg-primary-50/80 text-primary-1000 ring-1 ring-primary-100"
-                        }`}
-                      >
-                        {isActive ? "Selected" : dept.badge}
-                      </span>
-                    </div>
-
-                    <h2 className="mt-3 text-[15px] leading-snug font-extrabold text-carbon-1000">
+                    <h2 className="text-base leading-snug font-extrabold text-carbon-1000">
                       {dept.title}
                     </h2>
-                    <p className="mt-1 text-[13px] leading-snug text-carbon-600">
-                      {dept.description}
-                    </p>
+
+                    {/* Executive Avatar + Name & Title */}
+                    <div className="mt-3.5 flex items-center gap-3.5">
+                      <div
+                        className={`h-12 w-12 shrink-0 overflow-hidden rounded-full bg-[#EEF2F7] ring-1 ${
+                          isActive ? "ring-primary-200" : "ring-[#E7E7E7]"
+                        }`}
+                      >
+                        {dept.avatarSrc && (
+                          <img
+                            src={dept.avatarSrc}
+                            alt={dept.contactName}
+                            className="h-full w-full object-cover"
+                          />
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="truncate text-[15px] leading-tight font-extrabold text-carbon-1000">
+                          {dept.contactName}
+                        </div>
+                        <div className="mt-0.5 truncate text-[13px] leading-snug text-carbon-600">
+                          {dept.contactRole}
+                        </div>
+                      </div>
+                    </div>
 
                     {/* Direct Email + High-Visibility Copy Button */}
                     <div
                       onClick={(e) => e.stopPropagation()}
                       onKeyDown={(e) => e.stopPropagation()}
-                      className={`mt-3 flex items-center justify-between gap-1.5 rounded-xl border px-2.5 py-1.5 ${
+                      className={`mt-4 flex items-center justify-between gap-1.5 rounded-xl border px-3 py-2 ${
                         isActive
-                          ? "border-primary-200 bg-white"
+                          ? "border-primary-200/90 bg-white"
                           : "border-[#E7E7E7] bg-[#FAFBFD]"
                       }`}
                     >

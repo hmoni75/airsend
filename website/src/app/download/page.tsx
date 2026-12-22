@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { DownloadHeroAndPlatforms } from "@/components/download/DownloadHeroAndPlatforms";
-import { DownloadChecksumsAndSecurity } from "@/components/download/DownloadChecksumsAndSecurity";
+import { DownloadHeroAndDevices } from "@/components/download/DownloadHeroAndDevices";
+import { DownloadStepsAndCta } from "@/components/download/DownloadStepsAndCta";
 
 export const metadata: Metadata = {
   title:
-    "Download AirSend App — macOS (Apple Silicon & Intel), Windows, Linux, iOS & Android",
+    "Download AirSend — Desktop Apps for Mac & Windows, Mobile Apps for iOS & Android",
   description:
-    "Download official AirSend Desktop installers for Mac (Apple Silicon M1–M4 & Intel), Windows (x64, ARM64 & IT .msi), Linux (.deb, .rpm, .AppImage), Android (Google Play & signed .apk), and iOS & iPadOS.",
+    "Download official AirSend applications for macOS, Windows, Android, and iOS, or open your business inbox immediately in AirSend Webmail.",
 };
 
 export default function DownloadPage() {
   return (
     <>
-      <DownloadHeroAndPlatforms />
-      <DownloadChecksumsAndSecurity />
+      <DownloadHeroAndDevices />
+      <DownloadStepsAndCta />
     </>
   );
 }

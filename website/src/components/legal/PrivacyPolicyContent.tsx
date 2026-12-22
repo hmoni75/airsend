@@ -259,7 +259,7 @@ export function PrivacyPolicyContent() {
               <h1
                 data-reveal="up"
                 data-delay="80"
-                className="mt-4 text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-carbon-1000 sm:text-5xl lg:text-[50px]"
+                className="mt-1.5 text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-carbon-1000 sm:text-5xl lg:text-[52px]"
               >
                 Privacy Policy &amp;{" "}
                 <span className="text-primary-1000">
@@ -510,7 +510,7 @@ export function PrivacyPolicyContent() {
           <span className="inline-block rounded-full bg-white/15 px-4 py-1 text-[13px] font-bold tracking-wider text-white uppercase">
             Verifiable Privacy · Zero Ad Monetisation
           </span>
-          <h2 className="mx-auto mt-4 max-w-3xl text-3xl leading-tight font-extrabold tracking-[-0.02em] text-white sm:text-4xl">
+          <h2 className="mx-auto mt-1.5 max-w-3xl text-3xl leading-[1.15] font-extrabold tracking-[-0.025em] text-white sm:text-[40px]">
             Host your organisation&apos;s email under technical privacy controls
             you can verify yourself.
           </h2>

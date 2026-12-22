@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import {
   ShieldCheckFillIcon,
@@ -224,43 +223,8 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Portal Shortcuts Bar */}
-        <div
-          data-reveal="up"
-          className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-carbon-100 bg-carbon-50/70 px-5 py-3.5 text-[13px]"
-        >
-          <div className="flex flex-wrap items-center gap-2 text-carbon-600">
-            <span className="font-bold text-carbon-900">Direct Sign-In Portals:</span>
-            <a
-              href={BRAND.portals.webmail}
-              className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 font-semibold text-carbon-800 underline-offset-4 shadow-2xs transition-colors hover:text-primary-1000 hover:underline"
-            >
-              Webmail (mail.airsend.org)
-              <ArrowUpRight className="h-3 w-3" />
-            </a>
-            <a
-              href={BRAND.portals.workspaceLogin}
-              className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 font-semibold text-carbon-800 underline-offset-4 shadow-2xs transition-colors hover:text-primary-1000 hover:underline"
-            >
-              Workspace Admin
-              <ArrowUpRight className="h-3 w-3" />
-            </a>
-            <a
-              href={BRAND.portals.partnerLogin}
-              className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 font-semibold text-carbon-800 underline-offset-4 shadow-2xs transition-colors hover:text-primary-1000 hover:underline"
-            >
-              Partner Console
-              <ArrowUpRight className="h-3 w-3" />
-            </a>
-          </div>
-          <div className="font-medium text-carbon-600">
-            Domain:{" "}
-            <span className="font-semibold text-carbon-1000">{BRAND.domain}</span>
-          </div>
-        </div>
-
         {/* Bottom Copyright & Legal */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-carbon-100 pt-6 text-[13px] text-carbon-500 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-carbon-100 pt-6 text-[13px] text-carbon-500 sm:flex-row">
           <p>© {new Date().getFullYear()} AirSend ({BRAND.domain}). All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-5">
             <Link
